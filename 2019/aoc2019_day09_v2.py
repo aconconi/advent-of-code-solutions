@@ -14,15 +14,18 @@ def day09part1(program):
     computer.run()
     return computer.output_buffer
 
+
 def day09part2(program):
     computer = IntComputer(program.copy(), [2])
     computer.run()
     return computer.output_buffer
 
+
 # Test cases for Part 1
-test_program1 = [109,1,204,-1,1001,100,1,100,1008,100,16,101,1006,101,0,99]
-test_program2 = [1102,34915192,34915192,7,4,7,99,0]
-test_program3 = [104,1125899906842624,99]
+test_program1 = [109, 1, 204, -1, 1001, 100, 1,
+                 100, 1008, 100, 16, 101, 1006, 101, 0, 99]
+test_program2 = [1102, 34915192, 34915192, 7, 4, 7, 99, 0]
+test_program3 = [104, 1125899906842624, 99]
 
 assert day09part1(test_program1) == test_program1
 assert len(str(day09part1(test_program2)[0])) == 16

@@ -6,6 +6,7 @@
 with open("data/day05.txt", "r") as data_file:
     data = [int(x) for x in data_file.read().split(",")]
 
+
 def run_program(memory, input_value):
 
     out = []
@@ -27,9 +28,10 @@ def run_program(memory, input_value):
         return m[x+i]
 
     while m[x] != 99:
-        full_opcode = str(m[x]).zfill(5)  # pad string with 0 so that it's always 5 digits
+        # pad string with 0 so that it's always 5 digits
+        full_opcode = str(m[x]).zfill(5)
         opcode = int(full_opcode[3:])     # opcode is two rightmost digits
-        if opcode in [1,2]:
+        if opcode in [1, 2]:
             # Operation: sum or multiply
             a, b, c = deref_par(1), deref_par(2), read_par(3)
             m[c] = a + b if opcode == 1 else a * b
@@ -42,7 +44,7 @@ def run_program(memory, input_value):
         elif opcode == 4:
             # Operation: output
             a = deref_par(1)
-            out.append(a)  
+            out.append(a)
             x += 2
         elif opcode == 5:
             # Operation: jump-if-true
@@ -61,20 +63,23 @@ def run_program(memory, input_value):
             # Operation: less-than
             a, b, c = deref_par(1), deref_par(2), read_par(3)
             m[c] = 1 if a == b else 0
-            x += 4           
+            x += 4
         else:
             print("Invalid opcode found.")
             exit(1)
     return out
 
 # Part 1
+
+
 def day05part1(data):
     return run_program(data, 1)[-1]
-    
+
 
 # Part 2
 def day05part2(data):
     return run_program(data, 5)[-1]
+
 
 # Part 1
 print("Day 05 Part 1:")
@@ -83,5 +88,3 @@ print(day05part1(data))
 # Part 2
 print("Day 05 Part 2:")
 print(day05part2(data))
-
-
