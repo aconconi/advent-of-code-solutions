@@ -149,11 +149,11 @@ assert day09part1(test_program3) == [1125899906842624]
 
 # Part 1
 print("Day 09 Part 1:")
-print(day09part1(data))
+print(day09part1(data)[0])
 
 # print(day09part1([9,4, 204,0, 99], [1000]))
 print("Day 09 Part 2:")
-print(day09part2(data))
+print(day09part2(data)[0])
 
 # # Part 2
 # print(day07part2(data))
