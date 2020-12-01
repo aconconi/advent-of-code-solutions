@@ -1,8 +1,9 @@
-# Advent of Code - Day 01
+# Advent of Code 2018
+# Day 01: Chronal Calibration
 
 # read input file into lines
 with open("data/day01.txt", "r") as data_file:
-    lines = data_file.readlines().splitlines()
+    lines = data_file.read().splitlines()
 
 # load data into array of integers
 data = []
@@ -16,9 +17,9 @@ print(sum(data))
 # answer step 2
 print("Day 01 Part 2:")
 freq = 0
-seen_freqs = { 0 }
+seen_freqs = {0}
 twice_seen = False
-while twice_seen != True:
+while not twice_seen:
     for x in data:
         freq += x
         if freq in seen_freqs:

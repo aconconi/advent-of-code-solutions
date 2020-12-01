@@ -1,9 +1,9 @@
-# Advent of Code - Day 02
+# Advent of Code 2018
+# Day 02: Inventory Management System
 
 # read input file into lines
 with open("data/day02.txt", "r") as data_file:
     data = data_file.read().splitlines()
-
 
 # answer step 1
 
