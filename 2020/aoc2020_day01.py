@@ -26,9 +26,11 @@ def day01_part02(numbers):
 
 
 # Part 1
+print("Day 01 Part 1:")
 print(day01_part01(data))
 
 # Part 2
+print("Day 01 Part 2:")
 print(day01_part02(data))
 
 

@@ -35,9 +35,11 @@ with open("data/day02.txt", "r") as data_file:
     lines = data_file.read().splitlines()
 
 # Part 1 solution
+print("Day 02 Part 1:")
 print(day02_part1(lines))
 
 # Part 2 solution
+print("Day 02 Part 2:")
 print(day02_part2(lines))
 
 
