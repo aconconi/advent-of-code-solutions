@@ -3,8 +3,7 @@
     Day 03: Toboggan Trajectory
 """
 
-from functools import reduce
-import operator
+from math import prod
 
 
 # def count_trees(data, right, down):
@@ -16,6 +15,10 @@ import operator
 #         if data[i][j] == "#":
 #             trees += 1
 #     return trees
+
+
+# def count_trees(data, right, down):
+#     return sum(1 for i, row in enumerate(data[::down]) if row[(i * right) % len(row)] == "#")
 
 
 def ring_gen(size, step):
@@ -41,7 +44,7 @@ def day03_part1(data):
 
 def day03_part2(data):
     slopes = [(1, 1), (3, 1), (5, 1), (7, 1), (1, 2)]
-    return reduce(operator.mul, (count_trees(data, right, down) for right, down in slopes))
+    return prod(count_trees(data, right, down) for right, down in slopes)
 
 
 # read input file into lines
