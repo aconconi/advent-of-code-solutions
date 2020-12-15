@@ -46,14 +46,16 @@ def day10_part2(data):
     return pc[0]
 
 
-# Part 1
-input_data = read_puzzle_input("data/day10.txt")
-print("Day 10 Part 1:")
-print(day10_part1(input_data))
+if __name__ == "__main__":
+    input_data = read_puzzle_input("data/day10.txt")
 
-# Part 2
-print("Day 10 Part 2:")
-print(day10_part2(input_data))
+    # Part 1
+    print("Day 10 Part 1:")
+    print(day10_part1(input_data))
+
+    # Part 2
+    print("Day 10 Part 2:")
+    print(day10_part2(input_data))
 
 
 # Test cases
