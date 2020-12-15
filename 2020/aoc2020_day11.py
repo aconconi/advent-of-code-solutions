@@ -82,14 +82,16 @@ def day11_part2(data):
     return solve(data, part2_counter, 5)
 
 
-# Part 1
-input_data = read_puzzle_input("data/day11.txt")
-print("Day 11 Part 1:")
-print(day11_part1(input_data))
+if __name__ == "__main__":
+    input_data = read_puzzle_input("data/day11.txt")
 
-# Part 2
-print("Day 11 Part 2:")
-print(day11_part2(input_data))
+    # Part 1
+    print("Day 11 Part 1:")
+    print(day11_part1(input_data))
+
+    # Part 2
+    print("Day 11 Part 2:")
+    print(day11_part2(input_data))
 
 
 # Test cases

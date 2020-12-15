@@ -75,16 +75,16 @@ def gen(mask: str, addr: int) -> int:
     yield from (int(''.join(s), 2) for s in product(*bits))
 
 
+if __name__ == "__main__":
+    # Part 1
+    print("Day 14 Part 1:")
+    input_program = read_puzzle_input("data/day14.txt")
+    print(day14_part1(input_program))
 
-# Part 1
-print("Day 14 Part 1:")
-input_program = read_puzzle_input("data/day14.txt")
-print(day14_part1(input_program))
 
-
-# Part 2
-print("Day 14 Part 2:")
-print(day14_part2(input_program))
+    # Part 2
+    print("Day 14 Part 2:")
+    print(day14_part2(input_program))
 
 
 # Test cases
