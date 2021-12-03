@@ -42,7 +42,6 @@ def test_day02():
 
 
 if __name__ == "__main__":
-    # Read input file into lines
     with open("data/day02.txt", "r", encoding="ascii") as data_file:
         lines = data_file.readlines()
         input_data = []
