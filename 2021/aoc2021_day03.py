@@ -8,6 +8,11 @@ import operator
 import pytest
 
 
+def parse_input(file_name):
+    with open(file_name, "r", encoding="ascii") as data_file:
+        return data_file.read().splitlines()
+
+
 def day03_part01(data):
     ones = [0] * len(data[0])
     for digits in data:
@@ -36,40 +41,24 @@ def day03_part02(data):
     return solve_set(data, operator.ge) * solve_set(data, operator.lt)
 
 
-@pytest.fixture(name="test_data")
+@pytest.fixture(autouse=True, name="test_data")
 def fixture_test_data():
-    return [
-        "00100",
-        "11110",
-        "10110",
-        "10111",
-        "10101",
-        "01111",
-        "00111",
-        "11100",
-        "10000",
-        "11001",
-        "00010",
-        "01010",
-    ]
+    return parse_input("data/day03_test.txt")
 
 
 def test_day03_part1(test_data):
-    assert day03_part01(test_data) == 22 * 9
+    assert day03_part01(test_data) == 198  # 22 * 9
 
 
 def test_day03_part2(test_data):
-    assert day03_part02(test_data) == 23 * 10
+    assert day03_part02(test_data) == 230  # 23 * 10
 
 
 if __name__ == "__main__":
-    with open("data/day03.txt", "r", encoding="ascii") as data_file:
-        input_data = data_file.read().splitlines()
+    input_data = parse_input("data/day03.txt")
 
-    # Part 1
     print("Day 03 Part 1:")
     print(day03_part01(input_data))
 
-    # Part 2
     print("Day 03 Part 2:")
     print(day03_part02(input_data))

@@ -6,6 +6,15 @@
 import pytest
 
 
+def parse_input(file_name):
+    with open(file_name, "r", encoding="ascii") as data_file:
+        input_data = []
+        for line in data_file.readlines():
+            command, value = line.split()
+            input_data.append((command, int(value)))
+        return input_data
+
+
 def day02_part01(data):
     hpos = 0
     depth = 0
@@ -30,16 +39,9 @@ def day02_part02(data):
     return hpos * depth
 
 
-@pytest.fixture(name="test_data")
+@pytest.fixture(autouse=True, name="test_data")
 def fixture_test_data():
-    return [
-        ("forward", 5),
-        ("down", 5),
-        ("forward", 8),
-        ("up", 3),
-        ("down", 8),
-        ("forward", 2),
-    ]
+    return parse_input("data/day02_test.txt")
 
 
 def test_day02_part1(test_data):
@@ -51,17 +53,10 @@ def test_day02_part2(test_data):
 
 
 if __name__ == "__main__":
-    with open("data/day02.txt", "r", encoding="ascii") as data_file:
-        lines = data_file.readlines()
-        input_data = []
-        for line in lines:
-            command, value = line.split()
-            input_data.append((command, int(value)))
+    input_data = parse_input("data/day02.txt")
 
-    # Part 1
     print("Day 02 Part 1:")
     print(day02_part01(input_data))
 
-    # Part 2
     print("Day 02 Part 2:")
     print(day02_part02(input_data))
