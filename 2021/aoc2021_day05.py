@@ -47,7 +47,7 @@ def parse_input(file_name):
     return [Line(int(x1), int(y1), int(x2), int(y2)) for x1, y1, x2, y2 in m]
 
 
-def day05_part01(lines):
+def day05_part1(lines):
     c = Counter()
     for line in lines:
         if line.is_horizontal() or line.is_vertical():
@@ -55,7 +55,7 @@ def day05_part01(lines):
     return sum(c[point] > 1 for point in c)
 
 
-def day05_part02(lines):
+def day05_part2(lines):
     c = Counter()
     for line in lines:
         if line.is_diagonal() or line.is_horizontal() or line.is_vertical():
@@ -68,21 +68,19 @@ def fixture_test_data():
     return parse_input("data/day05_test.txt")
 
 
-def test_day05_part01(test_data):
-    assert day05_part01(test_data) == 5
+def test_day05_part1(test_data):
+    assert day05_part1(test_data) == 5
 
 
-def test_day05_part02(test_data):
-    assert day05_part02(test_data) == 12
+def test_day05_part2(test_data):
+    assert day05_part2(test_data) == 12
 
 
 if __name__ == "__main__":
     input_data = parse_input("data/day05.txt")
 
-    # Part 1
     print("Day 05 Part 1:")
-    print(day05_part01(input_data))
+    print(day05_part1(input_data))
 
-    # Part 2
     print("Day 05 Part 2:")
-    print(day05_part02(input_data))
+    print(day05_part2(input_data))
