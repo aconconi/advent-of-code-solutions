@@ -1,3 +1,4 @@
+from io import DEFAULT_BUFFER_SIZE
 from itertools import count
 import heapq
 from dataclasses import dataclass
@@ -8,6 +9,9 @@ from typing import Iterator
 class Team(Enum):
     ELF = "E"
     GOBLIN = "G"
+
+
+DEFAULT_ATTACK_POWER = 3
 
 
 @dataclass
@@ -98,9 +102,8 @@ class Grid:
                 continue
             visited.add(node)
             for neighbor in node.adjacent():
-                if neighbor in visited:
-                    continue
-                heapq.heappush(queue, (distance + 1, path + [neighbor]))
+                if neighbor not in visited:
+                    heapq.heappush(queue, (distance + 1, path + [neighbor]))
         return result
 
 
@@ -118,7 +121,7 @@ class Game:
             return position
         paths = self.grid.shortest_paths(position, targets, occupied)
         ends = [path[-1] for path in paths]
-        return min(ends) if ends else None
+        return min(ends, default=None)
 
     def choose_move(
         self, position: Position, target: Position, occupied: set[Position]
@@ -127,7 +130,7 @@ class Game:
             return position
         paths = self.grid.shortest_paths(position, {target}, occupied)
         starts = [x[1] for x in paths if len(x) > 1]
-        return min(starts) if starts else None
+        return min(starts, default=None)
 
     def get_move(self, unit: Unit) -> Position | None:
         occupied = self.grid.occupied(unit)
@@ -166,7 +169,7 @@ class Game:
                 damage = (
                     self.elf_attack_power
                     if self.elf_attack_power and unit.team == Team.ELF
-                    else 3
+                    else DEFAULT_ATTACK_POWER
                 )
                 died = victim.take_damage(damage)
                 if died and self.elf_attack_power and victim.team == Team.ELF:
