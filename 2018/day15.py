@@ -146,6 +146,9 @@ class Game:
         )
 
     def get_attack_target(self, unit: Unit) -> Unit | None:
+        # The adjacent target (if any) with the fewest hit points is selected;
+        # in a tie, the adjacent target with the fewest hit points
+        # which is first in reading order is selected.
         enemies = [
             enemy
             for enemy in self.grid.units
@@ -165,16 +168,17 @@ class Game:
                 return False
             unit.move_to(new_position)
             victim = self.get_attack_target(unit)
-            if victim:
-                damage = (
-                    self.elf_attack_power
-                    if self.elf_attack_power and unit.team == Team.ELF
-                    else DEFAULT_ATTACK_POWER
-                )
-                died = victim.take_damage(damage)
-                if died and self.elf_attack_power and victim.team == Team.ELF:
-                    # if an elf died and no losses are tolerated, return None
-                    return None
+            if victim is None:
+                continue
+            damage = (
+                self.elf_attack_power
+                if self.elf_attack_power and unit.team == Team.ELF
+                else DEFAULT_ATTACK_POWER
+            )
+            died = victim.take_damage(damage)
+            if died and self.elf_attack_power and victim.team == Team.ELF:
+                # if an elf died and no losses are tolerated, return None
+                return None
         return True
 
     def solve(self) -> int | None:
