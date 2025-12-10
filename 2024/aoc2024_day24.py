@@ -123,6 +123,4 @@ if __name__ == "__main__":
     print(day24_part1(input_data))
 
     print("Day 24 Part 2:")
-    print(
-        day24_part2(input_data)
-    )
+    print(day24_part2(input_data))

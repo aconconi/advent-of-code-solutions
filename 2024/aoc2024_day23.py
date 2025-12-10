@@ -79,6 +79,4 @@ if __name__ == "__main__":
     print(day23_part1(input_data))
 
     print("Day 23 Part 2:")
-    print(
-        day23_part2(input_data)
-    )
+    print(day23_part2(input_data))
