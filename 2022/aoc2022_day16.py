@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 16: Proboscidea Volcanium
+Advent of Code 2022
+Day 16: Proboscidea Volcanium
 """
 
 import re

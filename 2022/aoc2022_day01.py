@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 01: Calorie Counting
+Advent of Code 2022
+Day 01: Calorie Counting
 """
 
 import pytest

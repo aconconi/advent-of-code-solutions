@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 24: Blizzard Basin
+Advent of Code 2022
+Day 24: Blizzard Basin
 """
 
 import heapq

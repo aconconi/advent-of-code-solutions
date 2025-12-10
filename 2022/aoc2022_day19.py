@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 19: Not Enough Minerals
+Advent of Code 2022
+Day 19: Not Enough Minerals
 """
 
 import re

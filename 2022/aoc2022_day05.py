@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 05: Supply Stacks
+Advent of Code 2022
+Day 05: Supply Stacks
 """
 
 import re

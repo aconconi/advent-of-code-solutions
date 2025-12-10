@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 02: Rock Paper Scissors
+Advent of Code 2022
+Day 02: Rock Paper Scissors
 """
 
 import pytest

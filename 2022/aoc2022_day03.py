@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 03: Rucksack Reorganization
+Advent of Code 2022
+Day 03: Rucksack Reorganization
 """
 
 import pytest

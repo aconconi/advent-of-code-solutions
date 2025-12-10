@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 04: Camp Cleanup
+Advent of Code 2022
+Day 04: Camp Cleanup
 """
 
 import pytest

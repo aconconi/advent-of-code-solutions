@@ -1,10 +1,10 @@
 """
-    Advent of Code 2022
-    Day 00:
+Advent of Code 2022
+Day 00:
 """
 
 # pylint: skip-file
-import pytest
+# import pytest
 
 
 def parse_input(file_name):

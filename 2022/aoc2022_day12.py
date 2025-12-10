@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 12:
+Advent of Code 2022
+Day 12:
 """
 
 from collections import deque

@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 25: Full of Hot Air
+Advent of Code 2022
+Day 25: Full of Hot Air
 """
 
 import numpy as np

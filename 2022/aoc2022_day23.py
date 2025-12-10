@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 23: Unstable Diffusion
+Advent of Code 2022
+Day 23: Unstable Diffusion
 """
 
 from collections import defaultdict

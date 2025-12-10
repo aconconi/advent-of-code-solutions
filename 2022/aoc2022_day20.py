@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 20: Grove Positioning System
+Advent of Code 2022
+Day 20: Grove Positioning System
 """
 
 from collections import deque

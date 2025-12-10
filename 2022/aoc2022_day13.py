@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 13: Distress Signal
+Advent of Code 2022
+Day 13: Distress Signal
 """
 
 from functools import cmp_to_key

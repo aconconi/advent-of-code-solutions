@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 06: Tuning Trouble
+Advent of Code 2022
+Day 06: Tuning Trouble
 """
 
 import pytest

@@ -1,6 +1,6 @@
 """
-    Advent of Code 2022
-    Day 17: Pyroclastic Flow
+Advent of Code 2022
+Day 17: Pyroclastic Flow
 """
 
 from itertools import cycle
