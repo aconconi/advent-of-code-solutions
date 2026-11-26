@@ -3,20 +3,19 @@
 > [Advent of Code](https://adventofcode.com/about) is an Advent calendar of small programming puzzles created by [Eric Wastl](https://was.tl/).
 
 My solutions are written in Python, one folder per year.
-Over the years, I have progressively improved the code, e.g. to include type checks and tests.
+In some cases, when I got stuck, I based my solutions on hints I found online, starting with the solutions megathread on Reddit.
 
-| Year                   | Days solved |
-| ---------------------: | ----------: |
-| [2015](2015/README.md) |           3 |
-| [2018](2018/README.md) |          15 |
-| [2019](2019/README.md) |          25 |
-| [2020](2020/README.md) |          25 |
-| [2021](2021/README.md) |          19 |
-| [2022](2022/README.md) |          25 |
-| [2023](2023/README.md) |          20 |
-| [2024](2024/README.md) |          25 |
-| [2025](2025/README.md) |          12 |
-| [2026](2026/README.md) |           - |
+Each year's README lists its puzzles and solutions:
+[2015](2015/README.md) ·
+[2018](2018/README.md) ·
+[2019](2019/README.md) ·
+[2020](2020/README.md) ·
+[2021](2021/README.md) ·
+[2022](2022/README.md) ·
+[2023](2023/README.md) ·
+[2024](2024/README.md) ·
+[2025](2025/README.md) ·
+[2026](2026/README.md)
 
 ## Layout
 
@@ -30,7 +29,7 @@ Over the years, I have progressively improved the code, e.g. to include type che
 ## Puzzle inputs
 
 Puzzle inputs are not included, as [requested by the author of Advent of Code](https://adventofcode.com/about#faq_copying).
-They live in a separate private repository, `advent-of-code-data-all-years`, expected next to this one and linked through the `advent-of-code-data-all-years` symlink at the root.
+I keep them in a separate private repository, `advent-of-code-data-all-years`, expected next to this one and linked through the `advent-of-code-data-all-years` symlink at the root.
 
 ## Running
 
@@ -50,8 +49,9 @@ Enable them once with `uv run pre-commit install`.
 
 ## History
 
-Each year started as a separate repository; they were merged here in 2026 with their history.
-The tooling changed over the years:
+Each year started as a separate repository; in 2026 they were merged here, with their history preserved.
+Over time, I also progressively improved the code, e.g., by adding type checks and tests.
+The tooling has also changed over the years:
 
 | Years     | Tooling                                                             |
 | :-------- | :------------------------------------------------------------------ |
