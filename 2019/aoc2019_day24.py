@@ -1,5 +1,5 @@
 # Advent of Code 2019
-# Day 24: # Advent of Code 2019
+# Day 24: Planet of Discord
 
 from collections import defaultdict
 

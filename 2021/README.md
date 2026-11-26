@@ -1,9 +1,6 @@
 # My solutions for [Advent of Code 2021](https://adventofcode.com/2021)
 
-> [Advent of Code](https://adventofcode.com/2021/about) is an Advent calendar of small
-> programming puzzles for a variety of skill sets and skill levels that can be solved in
-> any programming language you like. People use them as a speed contest, interview prep,
-> company training, university coursework, practice problems, or to challenge each other.
+> [Advent of Code](https://adventofcode.com/2021/about) is an Advent calendar of small programming puzzles created by [Eric Wastl](https://was.tl/).
 
 | Day | Puzzle                                                          | Solution                             |
 | --: | :-------------------------------------------------------------- | :----------------------------------- |
@@ -24,3 +21,5 @@
 |  15 | [Chiton](https://adventofcode.com/2021/day/15)                  | [aoc2021_day15.py](aoc2021_day15.py) |
 |  16 | [Packet Decoder](https://adventofcode.com/2021/day/16)          | [aoc2021_day16.py](aoc2021_day16.py) |
 |  17 | [Trick Shot](https://adventofcode.com/2021/day/17)              | [aoc2021_day17.py](aoc2021_day17.py) |
+|  18 | [Snailfish](https://adventofcode.com/2021/day/18)               | [aoc2021_day18.py](aoc2021_day18.py) |
+|  19 | [Beacon Scanner](https://adventofcode.com/2021/day/19)          | [aoc2021_day19.py](aoc2021_day19.py) |

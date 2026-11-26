@@ -1,7 +1,6 @@
 # My solutions for [Advent of Code 2026](https://adventofcode.com/2026)
 
-> [Advent of Code](https://adventofcode.com/2026/about) is an Advent calendar of small
-> programming puzzles created by [Eric Wastl](https://was.tl/).
+> [Advent of Code](https://adventofcode.com/2026/about) is an Advent calendar of small programming puzzles created by [Eric Wastl](https://was.tl/).
 
 | Day | Puzzle                             | Solution                             |
 | --: | :--------------------------------- | :----------------------------------- |

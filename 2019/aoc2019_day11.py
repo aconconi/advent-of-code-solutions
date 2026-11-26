@@ -1,5 +1,5 @@
 # Advent of Code 2019
-# Day 11: Sensor Boost
+# Day 11: Space Police
 
 from collections import defaultdict, deque
 
