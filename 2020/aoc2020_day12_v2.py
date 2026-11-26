@@ -3,6 +3,8 @@
     Day 12: Rain Risk
 """
 
+import pytest
+
 DIRS = {
     "N": 0 + 1j,
     "S": 0 - 1j,
@@ -53,23 +55,30 @@ def day12_part2(data):
     return int(abs(ship.real) + abs(ship.imag))
 
 
-# Part 1
-input_data = read_puzzle_input("data/day12.txt")
-print("Day 12 Part 1:")
-print(day12_part1(input_data))
-
-# Part 2
-print("Day 12 Part 2:")
-print(day12_part2(input_data))
+@pytest.fixture(name="test_data")
+def fixture_test_data():
+    return read_puzzle_input("data/day12_test.txt")
 
 
-# Test cases
-test_data = read_puzzle_input("data/day12_test.txt")
-
-
-def test_day12_part1():
+def test_day12_part1(test_data):
     assert day12_part1(test_data) == 25
 
 
-def test_day12_part2():
+def test_day12_part2(test_data):
     assert day12_part2(test_data) == 286
+
+
+if __name__ == "__main__":
+    # Part 1
+    input_data = read_puzzle_input("data/day12.txt")
+
+    print("Day 12 Part 1:")
+
+    print(day12_part1(input_data))
+
+    # Part 2
+    print("Day 12 Part 2:")
+
+    print(day12_part2(input_data))
+
+    # Test cases

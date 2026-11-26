@@ -29,19 +29,6 @@ def day02_part2(data):
     return valid
 
 
-# read input file into lines
-with open("data/day02.txt", "r") as data_file:
-    lines = data_file.read().splitlines()
-
-# Part 1 solution
-print("Day 02 Part 1:")
-print(day02_part1(lines))
-
-# Part 2 solution
-print("Day 02 Part 2:")
-print(day02_part2(lines))
-
-
 # Test cases
 test_input = ["1-3 a: abcde", "1-3 b: cdefg", "2-9 c: ccccccccc"]
 
@@ -52,3 +39,19 @@ def test_day02_part1():
 
 def test_day02_part2():
     assert day02_part2(test_input) == 1
+
+
+if __name__ == "__main__":
+    # read input file into lines
+    with open("data/day02.txt", "r") as data_file:
+        lines = data_file.read().splitlines()
+
+    # Part 1 solution
+    print("Day 02 Part 1:")
+
+    print(day02_part1(lines))
+
+    # Part 2 solution
+    print("Day 02 Part 2:")
+
+    print(day02_part2(lines))

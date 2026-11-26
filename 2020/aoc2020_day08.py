@@ -3,6 +3,8 @@
     Day 08: Handheld Halting
 """
 
+import pytest
+
 
 def read_puzzle_input(file_name):
     """Reads program from file and returns a program as list of (instruction, argument) tuples."""
@@ -90,23 +92,30 @@ def day08_part2(program):
     raise Exception("Smart: Could not find a fix for this program.")
 
 
-# # Part 1
-input_program = read_puzzle_input("data/day08.txt")
-print("Day 08 Part 1:")
-print(day08_part1(input_program))
-
-# Part 2
-print("Day 08 Part 2:")
-print(day08_part2(input_program))
+@pytest.fixture(name="test_program")
+def fixture_test_program():
+    return read_puzzle_input("data/day08_test.txt")
 
 
-# Test cases
-test_program = read_puzzle_input("data/day08_test.txt")
-
-
-def test_day08_part1():
+def test_day08_part1(test_program):
     assert day08_part1(test_program) == 5
 
 
-def test_day08_part2():
+def test_day08_part2(test_program):
     assert day08_part2(test_program) == 8
+
+
+if __name__ == "__main__":
+    # # Part 1
+    input_program = read_puzzle_input("data/day08.txt")
+
+    print("Day 08 Part 1:")
+
+    print(day08_part1(input_program))
+
+    # Part 2
+    print("Day 08 Part 2:")
+
+    print(day08_part2(input_program))
+
+    # Test cases

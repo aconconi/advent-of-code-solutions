@@ -5,6 +5,8 @@
 
 from copy import deepcopy
 
+import pytest
+
 
 OCCUPIED = "#"
 FREE = "L"
@@ -83,23 +85,30 @@ def day11_part2(data):
     return solve(grid, part2_counter, 5)
 
 
-# Part 1
-input_data = read_puzzle_input("data/day11.txt")
-print("Day 11 Part 1:")
-print(day11_part1(input_data))
-
-# Part 2
-print("Day 11 Part 2:")
-print(day11_part2(input_data))
+@pytest.fixture(name="test_data")
+def fixture_test_data():
+    return read_puzzle_input("data/day11_test.txt")
 
 
-# Test cases
-test_data = read_puzzle_input("data/day11_test.txt")
-
-
-def test_day11_part1():
+def test_day11_part1(test_data):
     assert day11_part1(test_data) == 37
 
 
-def test_day11_part2():
+def test_day11_part2(test_data):
     assert day11_part2(test_data) == 26
+
+
+if __name__ == "__main__":
+    # Part 1
+    input_data = read_puzzle_input("data/day11.txt")
+
+    print("Day 11 Part 1:")
+
+    print(day11_part1(input_data))
+
+    # Part 2
+    print("Day 11 Part 2:")
+
+    print(day11_part2(input_data))
+
+    # Test cases

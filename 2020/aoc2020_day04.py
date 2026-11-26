@@ -7,11 +7,6 @@
 import re
 
 
-# pare input so that each line is a passport entry
-with open("data/day04.txt", "r") as data_file:
-    input_data = [line.replace('\n', ' ') for line in data_file.read().split("\n\n")]
-
-
 def day04_part1(data):
     required = {"byr", "iyr", "eyr", "hgt", "hcl", "ecl", "pid"}
     return sum(all(field in passport_str for field in required) for passport_str in data)
@@ -51,15 +46,6 @@ def day04_part2(data):
     return sum(is_valid(passport) for passport in data)
 
 
-# Part 1
-print("Day 04 Part 1:")
-print(day04_part1(input_data))
-
-# Part 2
-print("Day 04 Part 2:")
-print(day04_part2(input_data))
-
-
 # Test cases
 def test_aoc2020_part1():
     part1_testcase = {
@@ -89,3 +75,19 @@ def test_aoc2020_part2_all_invalid():
         "hgt:59cm ecl:zzz eyr:2038 hcl:74454a iyr:2023 pid:3556412378 byr:2007",
     ]
     assert all(not is_valid(p) for p in part2_invalid)
+
+
+if __name__ == "__main__":
+    # pare input so that each line is a passport entry
+    with open("data/day04.txt", "r") as data_file:
+        input_data = [line.replace('\n', ' ') for line in data_file.read().split("\n\n")]
+
+    # Part 1
+    print("Day 04 Part 1:")
+
+    print(day04_part1(input_data))
+
+    # Part 2
+    print("Day 04 Part 2:")
+
+    print(day04_part2(input_data))

@@ -6,23 +6,8 @@
 import re
 from collections import defaultdict
 
-with open("data/day07.txt", "r") as data_file:
-    input_data = data_file.read().splitlines()
-
 contains = dict()
 containers = defaultdict(lambda: [])
-
-for line in input_data:
-    container, contained = line.split(" contain ")
-    container = container.replace(" bags", "")
-    if contained.startswith("no other"):
-        continue
-
-    contained_list = [re.sub(r" bag.*$", "", bag) for bag in contained.split(", ")]
-    for entry in contained_list:
-        quant, color = entry.split(" ", 1)
-        contains[(container, color)] = int(quant)
-        containers[color].append(container)
 
 
 # Iterative implementation for Part 1
@@ -62,13 +47,31 @@ def day06_part2():
     return solve("shiny gold")
 
 
-# Part 1
-print("Day 07 Part 1:")
-print(day06_part1())
+if __name__ == "__main__":
+    with open("data/day07.txt", "r") as data_file:
+        input_data = data_file.read().splitlines()
 
-# Part 2
-print("Day 07 Part 2:")
-print(day06_part2())
+    for line in input_data:
+        container, contained = line.split(" contain ")
+        container = container.replace(" bags", "")
+        if contained.startswith("no other"):
+            continue
 
-# Test
-assert day06_part1_recursive() == day06_part1()
+        contained_list = [re.sub(r" bag.*$", "", bag) for bag in contained.split(", ")]
+        for entry in contained_list:
+            quant, color = entry.split(" ", 1)
+            contains[(container, color)] = int(quant)
+            containers[color].append(container)
+
+    # Part 1
+    print("Day 07 Part 1:")
+
+    print(day06_part1())
+
+    # Part 2
+    print("Day 07 Part 2:")
+
+    print(day06_part2())
+
+    # Test
+    assert day06_part1_recursive() == day06_part1()

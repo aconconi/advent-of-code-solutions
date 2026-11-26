@@ -6,6 +6,8 @@
 
 from collections import deque
 
+import pytest
+
 
 def read_puzzle_input(file_name):
     """read file as list of integers"""
@@ -41,24 +43,32 @@ def day09_part2(data, target):
     return None
 
 
-# Part 1
-input_data = read_puzzle_input("data/day09.txt")
-print("Day 09 Part 1:")
-part1_result = day09_part1(input_data, 25)
-print(part1_result)
-
-# Part 2
-print("Day 09 Part 2:")
-print(day09_part2(input_data, part1_result))
+@pytest.fixture(name="test_data")
+def fixture_test_data():
+    return read_puzzle_input("data/day09_test.txt")
 
 
-# Test cases
-test_data = read_puzzle_input("data/day09_test.txt")
-
-
-def test_day09_part1():
+def test_day09_part1(test_data):
     assert day09_part1(test_data, 5) == 127
 
 
-def test_day09_part2():
+def test_day09_part2(test_data):
     assert day09_part2(test_data, 127) == 62
+
+
+if __name__ == "__main__":
+    # Part 1
+    input_data = read_puzzle_input("data/day09.txt")
+
+    print("Day 09 Part 1:")
+
+    part1_result = day09_part1(input_data, 25)
+
+    print(part1_result)
+
+    # Part 2
+    print("Day 09 Part 2:")
+
+    print(day09_part2(input_data, part1_result))
+
+    # Test cases

@@ -22,16 +22,6 @@ def day06_part2(data):
     )
 
 
-# Part 1
-input_data = parse_input("data/day06.txt")
-print("Day 06 Part 1:")
-print(day06_part1(input_data))
-
-# Part 2
-print("Day 06 Part 2:")
-print(day06_part2(input_data))
-
-
 # Test cases
 def test_day06_part1():
     assert day06_part1(parse_input("data/day06_test.txt")) == 11
@@ -39,3 +29,17 @@ def test_day06_part1():
 
 def test_day06_part2():
     assert day06_part2(parse_input("data/day06_test.txt")) == 6
+
+
+if __name__ == "__main__":
+    # Part 1
+    input_data = parse_input("data/day06.txt")
+
+    print("Day 06 Part 1:")
+
+    print(day06_part1(input_data))
+
+    # Part 2
+    print("Day 06 Part 2:")
+
+    print(day06_part2(input_data))

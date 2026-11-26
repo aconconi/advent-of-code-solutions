@@ -40,7 +40,6 @@ def test_day01_part1(test_data):
 
 
 def test_day01_part2(test_data):
-    print(test_data)
     assert day01_part2(test_data) == 45000
 
 

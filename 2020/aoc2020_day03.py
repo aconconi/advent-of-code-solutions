@@ -47,19 +47,6 @@ def day03_part2(data):
     return prod(count_trees(data, right, down) for right, down in slopes)
 
 
-# read input file into lines
-with open("data/day03.txt", "r") as data_file:
-    lines = data_file.read().splitlines()
-
-# Part 1 solution
-print("Day 03 Part 1:")
-print(day03_part1(lines))
-
-# Part 2 solution
-print("Day 03 Part 2:")
-print(day03_part2(lines))
-
-
 # Test case
 test_case = [
     "..##.......",
@@ -82,3 +69,19 @@ def test_day03_part1():
 
 def test_day03_part2():
     assert day03_part2(test_case) == 336
+
+
+if __name__ == "__main__":
+    # read input file into lines
+    with open("data/day03.txt", "r") as data_file:
+        lines = data_file.read().splitlines()
+
+    # Part 1 solution
+    print("Day 03 Part 1:")
+
+    print(day03_part1(lines))
+
+    # Part 2 solution
+    print("Day 03 Part 2:")
+
+    print(day03_part2(lines))

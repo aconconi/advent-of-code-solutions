@@ -4,14 +4,6 @@
 """
 
 
-# read input file into lines
-with open("data/day01.txt", "r") as data_file:
-    lines = data_file.read().splitlines()
-
-data = [int(x) for x in lines]
-data.sort()
-
-
 def day01_part01(numbers):
     return next(n * (2020 - n) for n in numbers if 2020 - n in numbers)
 
@@ -25,15 +17,6 @@ def day01_part02(numbers):
     )
 
 
-# Part 1
-print("Day 01 Part 1:")
-print(day01_part01(data))
-
-# Part 2
-print("Day 01 Part 2:")
-print(day01_part02(data))
-
-
 # class Test(unittest.TestCase):
 #     def test_1(self):
 #         self.assertEqual(514579, day01_part01([1721, 979, 366, 299, 675, 1456]))
@@ -45,3 +28,23 @@ def test_day01_part1():
 
 def test_day01_part2():
     assert day01_part02([1721, 979, 366, 299, 675, 1456]) == 241861950
+
+
+if __name__ == "__main__":
+    # read input file into lines
+    with open("data/day01.txt", "r") as data_file:
+        lines = data_file.read().splitlines()
+
+    data = [int(x) for x in lines]
+
+    data.sort()
+
+    # Part 1
+    print("Day 01 Part 1:")
+
+    print(day01_part01(data))
+
+    # Part 2
+    print("Day 01 Part 2:")
+
+    print(day01_part02(data))

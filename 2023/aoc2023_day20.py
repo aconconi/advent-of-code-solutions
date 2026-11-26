@@ -11,7 +11,6 @@ def parse_input(file_name):
         lines = data_file.read().splitlines()
     for line in lines:
         source, _, *destinations = line.replace(",", "").split(" ")
-        print(source, destinations)
 
 
 class Pulse:
