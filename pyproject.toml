@@ -1,0 +1,33 @@
+[project]
+name = "advent-of-code-solutions"
+version = "0.1.0"
+requires-python = ">=3.14"
+license = "Unlicense"
+license-files = ["UNLICENSE"]
+dependencies = [
+  "lark",
+  "matplotlib",
+  "networkx",
+  "numpy",
+  "pulp>=3.3,<4",  # 4.x removed PULP_CBC_CMD, used by 2025 day 10
+  "requests",  # aoc-stats-grabber
+  "truststore",  # aoc-stats-grabber
+]
+
+[dependency-groups]
+dev = [
+  "pre-commit",
+  "pylint",
+  "pytest",
+  "ruff",
+  "ty",
+]
+
+[tool.ruff]
+lint.select = ["I"]
+
+[tool.pylint."messages control"]
+disable = [
+  "missing-docstring",
+  "invalid-name",
+]
