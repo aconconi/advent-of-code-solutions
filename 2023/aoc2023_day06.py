@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 06: Wait For It
+Advent of Code 2023
+Day 06: Wait For It
 """
 
 import re

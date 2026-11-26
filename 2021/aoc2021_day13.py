@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 13: Transparent Origami
+Advent of Code 2021
+Day 13: Transparent Origami
 """
 
 import pytest

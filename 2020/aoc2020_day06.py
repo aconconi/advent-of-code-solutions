@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 06: Custom Customs
+Advent of Code 2020
+Day 06: Custom Customs
 """
 
 

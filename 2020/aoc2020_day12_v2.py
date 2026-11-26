@@ -1,16 +1,11 @@
 """
-    Advent of Code 2020
-    Day 12: Rain Risk
+Advent of Code 2020
+Day 12: Rain Risk
 """
 
 import pytest
 
-DIRS = {
-    "N": 0 + 1j,
-    "S": 0 - 1j,
-    "E": 1 + 0j,
-    "W": -1 + 0j
-}
+DIRS = {"N": 0 + 1j, "S": 0 - 1j, "E": 1 + 0j, "W": -1 + 0j}
 
 ROTATE = {
     "L": lambda z: complex(-z.imag, z.real),

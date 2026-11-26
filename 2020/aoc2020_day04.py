@@ -1,15 +1,16 @@
 """
-    Advent of Code 2020
-    Day 04: Passport Processing
+Advent of Code 2020
+Day 04: Passport Processing
 """
-
 
 import re
 
 
 def day04_part1(data):
     required = {"byr", "iyr", "eyr", "hgt", "hcl", "ecl", "pid"}
-    return sum(all(field in passport_str for field in required) for passport_str in data)
+    return sum(
+        all(field in passport_str for field in required) for passport_str in data
+    )
 
 
 REQUIRED = {
@@ -19,7 +20,7 @@ REQUIRED = {
     "hgt": re.compile(r"^(1[5-8][0-9]cm|19[0-3]cm|59in|6[0-9]in|7[0-6]in)$"),
     "hcl": re.compile(r"^#[0-9a-f]{6}$"),
     "ecl": re.compile(r"^(amb|blu|brn|gry|grn|hzl|oth)$"),
-    "pid": re.compile(r"^[0-9]{9}$")
+    "pid": re.compile(r"^[0-9]{9}$"),
 }
 
 
@@ -35,7 +36,9 @@ def is_valid(passport_str: str) -> bool:
     # pid (Passport ID) - a nine-digit number, including leading zeroes.
     # cid (Country ID) - ignored, missing or not.
 
-    passport = {value.split(":")[0]: value.split(":")[1] for value in passport_str.split()}
+    passport = {
+        value.split(":")[0]: value.split(":")[1] for value in passport_str.split()
+    }
 
     return all(
         bool(REQUIRED[field].match(passport.get(field, ""))) for field in REQUIRED
@@ -80,7 +83,9 @@ def test_aoc2020_part2_all_invalid():
 if __name__ == "__main__":
     # pare input so that each line is a passport entry
     with open("data/day04.txt", "r") as data_file:
-        input_data = [line.replace('\n', ' ') for line in data_file.read().split("\n\n")]
+        input_data = [
+            line.replace("\n", " ") for line in data_file.read().split("\n\n")
+        ]
 
     # Part 1
     print("Day 04 Part 1:")

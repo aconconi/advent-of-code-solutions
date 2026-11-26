@@ -1,10 +1,9 @@
 """
-    Advent of Code 2020
-    Day 24: Lobby Layout
+Advent of Code 2020
+Day 24: Lobby Layout
 """
 
 import re
-
 
 # We are using axial coordinates for the hex grid:
 # https://www.redblobgames.com/grids/hexagons

@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 01: Sonar Sweep
+Advent of Code 2021
+Day 01: Sonar Sweep
 """
 
 import pytest

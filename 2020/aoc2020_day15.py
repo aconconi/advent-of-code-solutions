@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 15: Rambunctious Recitation
+Advent of Code 2020
+Day 15: Rambunctious Recitation
 """
 
 

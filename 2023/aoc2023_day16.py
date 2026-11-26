@@ -1,10 +1,10 @@
 """
-    Advent of Code 2023
-    Day 16: The Floor Will Be Lava
+Advent of Code 2023
+Day 16: The Floor Will Be Lava
 """
 
-from itertools import chain
 from collections.abc import Generator
+from itertools import chain
 
 import pytest
 

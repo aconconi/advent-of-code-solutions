@@ -1,13 +1,12 @@
 """
-    Advent of Code 2021
-    Day 10: Syntax Scoring
+Advent of Code 2021
+Day 10: Syntax Scoring
 """
 
 from functools import reduce
 from statistics import median
 
 import pytest
-
 
 MATCH = {"(": ")", "[": "]", "{": "}", "<": ">"}
 SCORE = {")": (3, 1), "]": (57, 2), "}": (1197, 3), ">": (25137, 4)}

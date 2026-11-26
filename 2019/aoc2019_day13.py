@@ -11,7 +11,7 @@ HPAD = 3
 BALL = 4
 
 # Tile rendering
-TILE_ID = {EMPTY: '.', WALL: '#', BLOCK: '=', HPAD: '-', BALL: 'o'}
+TILE_ID = {EMPTY: ".", WALL: "#", BLOCK: "=", HPAD: "-", BALL: "o"}
 
 # Joystick
 JOY_LEFT = -1
@@ -38,6 +38,7 @@ def render(screen):
     # print canvas
     for row in canvas:
         print("".join(row))
+
 
 # Part 1
 

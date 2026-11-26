@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 16: Packet Decoder
+Advent of Code 2021
+Day 16: Packet Decoder
 """
 
 from math import prod
@@ -89,7 +89,7 @@ class PacketParser:
             4: lambda x: x[0],
             5: lambda x: x[0] > x[1],
             6: lambda x: x[0] < x[1],
-            7: lambda x: x[0] == x[1]
+            7: lambda x: x[0] == x[1],
         }
         return func[self.typeID](
             [self.payload] if self.typeID == 4 else [p.evaluate() for p in self.payload]

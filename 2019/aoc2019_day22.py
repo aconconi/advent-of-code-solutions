@@ -61,13 +61,13 @@ def apply(deck, program):
     new = list(deck)
     for line in program:
         op = line.split()
-        if op[0] == 'deal':
-            if op[3] == 'stack':
+        if op[0] == "deal":
+            if op[3] == "stack":
                 new = deal_new(new)
             else:
                 new = deal_increment(new, int(op[3]))
         else:
-            assert op[0] == 'cut'
+            assert op[0] == "cut"
             new = cut(new, int(op[1]))
     return new
 
@@ -81,8 +81,8 @@ def apply_repeated(cards, program, shuffles):
     b = 0
     for line in program:
         op = line.split()
-        if op[0] == 'deal':
-            if op[3] == 'stack':
+        if op[0] == "deal":
+            if op[3] == "stack":
                 # deal new
                 a *= -1
                 b += a
@@ -99,6 +99,7 @@ def apply_repeated(cards, program, shuffles):
     offset = b * (1 - increment) * inv((1 - a) % cards, cards)
     offset %= cards
     return (2020 * increment + offset) % cards
+
 
 # Part 2
 cards = 119315717514047

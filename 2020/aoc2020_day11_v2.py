@@ -1,12 +1,11 @@
 """
-    Advent of Code 2020
-    Day 11: Seating System
+Advent of Code 2020
+Day 11: Seating System
 """
 
 from copy import deepcopy
 
 import pytest
-
 
 OCCUPIED = "#"
 FREE = "L"
@@ -71,9 +70,9 @@ def day11_part2(data):
         total = 0
         for dr, dc in DELTAS:
             nr, nc = row + dr, col + dc
-            while (0 <= nr < max_row and 0 <= nc < max_col):
+            while 0 <= nr < max_row and 0 <= nc < max_col:
                 if grid[nr][nc] == OCCUPIED:
-                    total +=1
+                    total += 1
                 if grid[nr][nc] != FLOOR:
                     break
                 nr += dr

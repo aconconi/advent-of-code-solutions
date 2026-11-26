@@ -3,9 +3,9 @@
 
 from intcomputer import IntComputer
 
-ROBOT_DIRS = {'^', 'v', '<', '>'}
-SPACE = '.'
-SCAFFOLD = '#'
+ROBOT_DIRS = {"^", "v", "<", ">"}
+SPACE = "."
+SCAFFOLD = "#"
 
 NORTH = 1
 SOUTH = 2
@@ -13,13 +13,14 @@ WEST = 3
 EAST = 4
 
 DIRS = [NORTH, SOUTH, WEST, EAST]
-DIRS_NAMES = {NORTH: 'N', SOUTH: 'S', WEST: 'W', EAST: 'E'}
+DIRS_NAMES = {NORTH: "N", SOUTH: "S", WEST: "W", EAST: "E"}
 REVERSE = {0: 0, NORTH: SOUTH, EAST: WEST, SOUTH: NORTH, WEST: EAST}
 
 
 def adjacents(p):
     (x, y) = p
-    return [(x, y-1), (x, y+1), (x-1, y), (x+1, y)]
+    return [(x, y - 1), (x, y + 1), (x - 1, y), (x + 1, y)]
+
 
 grid = {}
 robot_loc = None
@@ -50,9 +51,9 @@ if __name__ == "__main__":
     robot_dir = None
 
     for c in [chr(a) for a in computer.output_buffer]:
-        if c != '\n':
+        if c != "\n":
             if c != SPACE:
-                grid[(x, y)] = '#'
+                grid[(x, y)] = "#"
                 if c in ROBOT_DIRS:
                     (rx, ry) = (x, y)
                     robot_dir = c
@@ -66,18 +67,42 @@ if __name__ == "__main__":
 
     print("Day 17 Part 1:")
 
-    print(sum(x*y for (x, y) in intersections))
+    print(sum(x * y for (x, y) in intersections))
 
     # Some test cases for encode function
-    assert encode(['A', 'B', 'C', 'B', 'A', 'C']) == [
-        65, 44, 66, 44, 67, 44, 66, 44, 65, 44, 67, 10]
+    assert encode(["A", "B", "C", "B", "A", "C"]) == [
+        65,
+        44,
+        66,
+        44,
+        67,
+        44,
+        66,
+        44,
+        65,
+        44,
+        67,
+        10,
+    ]
 
-    assert encode(['R', '8', 'R', '8']) == [82, 44, 56, 44, 82, 44, 56, 10]
+    assert encode(["R", "8", "R", "8"]) == [82, 44, 56, 44, 82, 44, 56, 10]
 
-    assert encode(['R', '4', 'R', '4', 'R', '8']) == [
-        82, 44, 52, 44, 82, 44, 52, 44, 82, 44, 56, 10]
+    assert encode(["R", "4", "R", "4", "R", "8"]) == [
+        82,
+        44,
+        52,
+        44,
+        82,
+        44,
+        52,
+        44,
+        82,
+        44,
+        56,
+        10,
+    ]
 
-    assert encode(['L', '6', 'L', '2']) == [76, 44, 54, 44, 76, 44, 50, 10]
+    assert encode(["L", "6", "L", "2"]) == [76, 44, 54, 44, 76, 44, 50, 10]
 
     # Part 2
     assert data[0] == 1
@@ -86,15 +111,15 @@ if __name__ == "__main__":
 
     computer = IntComputer(data, [])
 
-    seq_main = encode(['A', 'B', 'A', 'C', 'A', 'B', 'C', 'B', 'C', 'B'])
+    seq_main = encode(["A", "B", "A", "C", "A", "B", "C", "B", "C", "B"])
 
-    seq_a = encode(['R', '10', 'R', '10', 'R', '6', 'R', '4'])
+    seq_a = encode(["R", "10", "R", "10", "R", "6", "R", "4"])
 
-    seq_b = encode(['R', '10', 'R', '10', 'L', '4'])
+    seq_b = encode(["R", "10", "R", "10", "L", "4"])
 
-    seq_c = encode(['R', '4', 'L', '4', 'L', '10', 'L', '10'])
+    seq_c = encode(["R", "4", "L", "4", "L", "10", "L", "10"])
 
-    computer.input_buffer = seq_main + seq_a + seq_b + seq_c + encode('n')
+    computer.input_buffer = seq_main + seq_a + seq_b + seq_c + encode("n")
 
     computer.run()
 

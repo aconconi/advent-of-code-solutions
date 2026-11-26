@@ -1,10 +1,11 @@
 # Advent of Code 2019
 # Day 18: Many-Worlds Interpretation
 
-from itertools import combinations
 from collections import defaultdict
-import networkx as nx
+from itertools import combinations
+
 import matplotlib.pyplot as plt
+import networkx as nx
 
 INF = float("inf")
 
@@ -17,14 +18,15 @@ def grid_from_lines(lines, keys, doors):
     y = 0
     for line in lines:
         for x, c in enumerate(line):
-            if c == '#':
+            if c == "#":
                 grid.remove_node((x, y))
-            elif 'a' <= c <= 'z' or c in {'@', '1', '2', '3', '4'}:
+            elif "a" <= c <= "z" or c in {"@", "1", "2", "3", "4"}:
                 keys[c] = (x, y)
-            elif 'A' <= c <= 'Z':
+            elif "A" <= c <= "Z":
                 doors[c.lower()] = (x, y)
         y += 1
     return grid
+
 
 # # build a graph only for keys
 # graph = nx.Graph()
@@ -40,12 +42,11 @@ def parse_grid(grid, dist, inbetween):
             sp = nx.shortest_path(grid, source=keys[k1], target=keys[k2])
             dist[(k1, k2)] = len(sp) - 1
             # inbetween[(k1,k2)] = [d for d in doors if d not in {k1, k2} and doors[d] in sp]
-            inbetween[(k1, k2)] = [d for d in doors if d !=
-                                   k2 and doors[d] in sp]
+            inbetween[(k1, k2)] = [d for d in doors if d != k2 and doors[d] in sp]
 
         except nx.NetworkXNoPath:
             dist[(k1, k2)] = INF
-            inbetween[(k1, k2)] = ['#']
+            inbetween[(k1, k2)] = ["#"]
             # print(f"No path between {k1} and {k2}. Their distance is {dist[(k1,k2)]}")
 
         # replicate entries for inverted keys
@@ -74,7 +75,7 @@ def reachable_keys(source, havekeys):
 
 
 def solve(v, havekeys):
-    hks = ''.join(sorted(havekeys))
+    hks = "".join(sorted(havekeys))
     if (v, hks) in memoized:
         # print("cache hit!")
         return memoized[(v, hks)]
@@ -115,8 +116,13 @@ def reachable_keys_multi(state, havekeys):
     ans = []
     if wanted:
         for v in state:
-            ans.extend([k for k in wanted if set(inbetween[v, k]
-                                                 ).issubset(set(havekeys).union(set(state)))])
+            ans.extend(
+                [
+                    k
+                    for k in wanted
+                    if set(inbetween[v, k]).issubset(set(havekeys).union(set(state)))
+                ]
+            )
     return sorted(ans)
 
 
@@ -140,9 +146,9 @@ def solve_multi(state, havekeys):
                 for k in reach:
                     if dist[v, k] < mincost:
                         # print(f"Can reach {reach} from {state} considering {v} with havekeys={havekeys}")
-                        cost[v, k] = dist[v, k] + \
-                            solve_multi(new_state(state, v, k),
-                                        list(set(state + havekeys)))
+                        cost[v, k] = dist[v, k] + solve_multi(
+                            new_state(state, v, k), list(set(state + havekeys))
+                        )
                         if cost[v, k] < mincost:
                             mincost = cost[v, k]
 
@@ -165,7 +171,7 @@ if __name__ == "__main__":
     grid = grid_from_lines(lines, keys, doors)
     parse_grid(grid, dist, inbetween)
     print("Day 18 Part 1:")
-    print(solve('@', []))
+    print(solve("@", []))
 
     # Part 2 runs on the map with the vault split in four sections
     for table in (memoized, keys, doors, inbetween, dist):
@@ -174,4 +180,4 @@ if __name__ == "__main__":
     grid = grid_from_lines(lines, keys, doors)
     parse_grid(grid, dist, inbetween)
     print("Day 18 Part 2:")
-    print(solve_multi(['1', '2', '3', '4'], []))
+    print(solve_multi(["1", "2", "3", "4"], []))

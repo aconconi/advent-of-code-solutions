@@ -1,30 +1,28 @@
-
-
 def chunker(seq, size):
     # returns a generator object
-    return (seq[pos:pos + size] for pos in range(0, len(seq), size))
+    return (seq[pos : pos + size] for pos in range(0, len(seq), size))
 
 
 def generate_image(data, w, h):
     # 0 is black, 1 is white, and 2 is transparent.
-    canvas = '2' * w * h
-    layers = [x for x in chunker(data, w*h)]
+    canvas = "2" * w * h
+    layers = [x for x in chunker(data, w * h)]
     for layer in reversed(layers):
-        canvas = ''.join([c if p == '2' else p for p, c in zip(layer, canvas)])
+        canvas = "".join([c if p == "2" else p for p, c in zip(layer, canvas)])
     return canvas
 
 
 def day08part1(data, w, h):
-    fewest = min(chunker(data, w*h), key=lambda x: x.count('0'))
-    return fewest.count('1') * fewest.count('2')
+    fewest = min(chunker(data, w * h), key=lambda x: x.count("0"))
+    return fewest.count("1") * fewest.count("2")
 
 
 def day08part2(data, w, h):
     image = generate_image(data, w, h)
     # Print image
-    s = image.replace('1', '#').replace('0', ' ').replace('2', ' ')
+    s = image.replace("1", "#").replace("0", " ").replace("2", " ")
     for line in range(h):
-        print(s[line*w:line*w+w])
+        print(s[line * w : line * w + w])
 
 
 if __name__ == "__main__":
@@ -37,7 +35,7 @@ if __name__ == "__main__":
     # Part 1
     print("Day 08 Part 1:")
 
-    print(day08part1(data, 25,  6))
+    print(day08part1(data, 25, 6))
 
     # Part 2
     print("Day 08 Part 2:")

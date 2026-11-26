@@ -1,12 +1,12 @@
 """
-    Advent of Code 2023
-    Day 13: Point of Incidence
+Advent of Code 2023
+Day 13: Point of Incidence
 """
-
 
 import pytest
 
 Rows = list[str]
+
 
 def parse_input(file_name: str) -> list[Rows]:
     with open(file_name, "r", encoding="ascii") as data_file:
@@ -17,7 +17,7 @@ def transpose(pattern: Rows) -> Rows:
     return list(map("".join, zip(*pattern)))
 
 
-def count_differences(rows_a: Rows, rows_b: Rows, max_count: int=0) -> int:
+def count_differences(rows_a: Rows, rows_b: Rows, max_count: int = 0) -> int:
     num_differences = 0
     for row_a, row_b in zip(rows_a, rows_b):
         num_differences += sum(char_a != char_b for char_a, char_b in zip(row_a, row_b))
@@ -26,7 +26,7 @@ def count_differences(rows_a: Rows, rows_b: Rows, max_count: int=0) -> int:
     return num_differences
 
 
-def count_reflections(pattern: Rows, allowed_smudges: int=0) -> int:
+def count_reflections(pattern: Rows, allowed_smudges: int = 0) -> int:
     height = len(pattern)
     for line_idx in range(1, height // 2 + 1):
         # stopping at mid height is enough for detecting simmetries

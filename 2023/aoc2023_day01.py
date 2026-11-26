@@ -1,9 +1,10 @@
 """
-    Advent of Code 2023
-    Day 01: Trebuchet?!
+Advent of Code 2023
+Day 01: Trebuchet?!
 """
 
 import re
+
 import pytest
 
 LETTERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]

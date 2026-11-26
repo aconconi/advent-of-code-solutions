@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 21: Allergen Assessment
+Advent of Code 2020
+Day 21: Allergen Assessment
 """
 
 from collections import Counter
@@ -54,15 +54,11 @@ def get_dangerous(possible):
 
 
 def day21_part1(dangerous, ingredient_counter):
-    return sum(
-        c for i, c in ingredient_counter.items() if i not in dangerous.values()
-    )
+    return sum(c for i, c in ingredient_counter.items() if i not in dangerous.values())
 
 
 def day21_part2(dangerous):
-    return ",".join(
-        ing for _, ing in sorted(dangerous.items())
-    )
+    return ",".join(ing for _, ing in sorted(dangerous.items()))
 
 
 if __name__ == "__main__":

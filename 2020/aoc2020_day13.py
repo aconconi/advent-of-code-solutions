@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 13: Shuttle Search
+Advent of Code 2020
+Day 13: Shuttle Search
 """
 
 import math

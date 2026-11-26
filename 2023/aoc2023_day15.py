@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 15: Lens Library
+Advent of Code 2023
+Day 15: Lens Library
 """
 
 from dataclasses import dataclass

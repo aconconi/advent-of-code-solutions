@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 06: Lanternfish
+Advent of Code 2021
+Day 06: Lanternfish
 """
 
 from collections import deque

@@ -5,9 +5,11 @@ from collections import Counter, namedtuple
 # test data
 # data = ['1, 1', '1, 6', '8, 3', '3, 4', '5, 5', '8, 9']
 
+
 # taxicab aka Manhattan distance
-def taxicab_distance(x1,y1,x2,y2):
+def taxicab_distance(x1, y1, x2, y2):
     return abs(x2 - x1) + abs(y2 - y1)
+
 
 # simple matrix filled with initValue and of size num_rows x num_columns
 # def twoD_array_init(initValue, num_rows, num_columns):
@@ -19,11 +21,11 @@ if __name__ == "__main__":
         data = data_file.read().splitlines()
 
     # parse data rows and store coordinates into a list of points
-    Point = namedtuple('Point', ['x', 'y'])
+    Point = namedtuple("Point", ["x", "y"])
     points = []
     for l in data:
-        x = int(l.split(',')[0])
-        y = int(l.split(',')[1])
+        x = int(l.split(",")[0])
+        y = int(l.split(",")[1])
         points.append(Point(x, y))
 
     # find the boundaries of the finite region
@@ -40,19 +42,19 @@ if __name__ == "__main__":
             bottom = p.y
 
     # need maxPossibleDist to find the minimum distance in the loop below
-    maxPossibleDist = taxicab_distance(left,top,right,bottom)
+    maxPossibleDist = taxicab_distance(left, top, right, bottom)
 
     # it's a Voronoi diagram with taxicab distance
     def day06part1():
         count = Counter()
         # for each location in the grid
-        for y in range(top, bottom+1):
-            for x in range(left, right+1):
+        for y in range(top, bottom + 1):
+            for x in range(left, right + 1):
                 # find closest point
                 minDist = maxPossibleDist  # make sure at least one point matches
                 claimer = None
                 for p in points:
-                    dist = taxicab_distance(x,y,p.x,p.y)
+                    dist = taxicab_distance(x, y, p.x, p.y)
                     # print(i, p, dist)
                     if dist < minDist:
                         # new closest point found
@@ -88,7 +90,6 @@ if __name__ == "__main__":
     #         if uniqueClaim:
     #             count.update([claimer])
 
-
     print("Day 06 Part 1:")
     print(day06part1())
 
@@ -96,13 +97,13 @@ if __name__ == "__main__":
 
     def day06part2():
         totalRegion = 0
-        maxDistance = 10000 # magic number from puzzle statement
+        maxDistance = 10000  # magic number from puzzle statement
         # for each location in the grid calculate sum of distances from points
-        for y in range(top, bottom+1):
-            for x in range(left, right+1):
+        for y in range(top, bottom + 1):
+            for x in range(left, right + 1):
                 sumDist = 0
                 for p in points:
-                    dist = taxicab_distance(x,y,p.x,p.y)
+                    dist = taxicab_distance(x, y, p.x, p.y)
                     sumDist += dist
                 if sumDist < maxDistance:
                     totalRegion += 1

@@ -1,5 +1,3 @@
-
-
 def run_program(memory, input_value):
 
     out = []
@@ -12,18 +10,18 @@ def run_program(memory, input_value):
     # get value by dereferencing pointer if needed
     def deref(mode, val):
         # '1' is immediate mode, '0' is position mode
-        return val if mode == '1' else m[val]
+        return val if mode == "1" else m[val]
 
     def deref_par(i):
-        return deref(full_opcode[3-i], m[x+i])
+        return deref(full_opcode[3 - i], m[x + i])
 
     def read_par(i):
-        return m[x+i]
+        return m[x + i]
 
     while m[x] != 99:
         # pad string with 0 so that it's always 5 digits
         full_opcode = str(m[x]).zfill(5)
-        opcode = int(full_opcode[3:])     # opcode is two rightmost digits
+        opcode = int(full_opcode[3:])  # opcode is two rightmost digits
         if opcode in [1, 2]:
             # Operation: sum or multiply
             a, b, c = deref_par(1), deref_par(2), read_par(3)
@@ -42,11 +40,11 @@ def run_program(memory, input_value):
         elif opcode == 5:
             # Operation: jump-if-true
             a, b = deref_par(1), deref_par(2)
-            x = b if a != 0 else x+3
+            x = b if a != 0 else x + 3
         elif opcode == 6:
             # Operation: jump-if-false
             a, b = deref_par(1), deref_par(2)
-            x = b if a == 0 else x+3
+            x = b if a == 0 else x + 3
         elif opcode == 7:
             # Operation: less-than
             a, b, c = deref_par(1), deref_par(2), read_par(3)
@@ -61,6 +59,7 @@ def run_program(memory, input_value):
             print("Invalid opcode found.")
             exit(1)
     return out
+
 
 # Part 1
 

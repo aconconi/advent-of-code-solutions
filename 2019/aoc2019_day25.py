@@ -8,7 +8,7 @@ def provide_input():
     command = input()
     for c in command:
         computer.append_input(ord(c))
-    return ord('\n')
+    return ord("\n")
 
 
 if __name__ == "__main__":
@@ -25,7 +25,7 @@ if __name__ == "__main__":
     while True:
         terminated = computer.step_until_output()
         if computer.output_buffer:
-            print(chr(computer.pop_output()), end='')
+            print(chr(computer.pop_output()), end="")
         if terminated:
             print("Program halted.")
             break

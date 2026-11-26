@@ -11,7 +11,6 @@ def day02step01(data):
     repeated_twice = 0
     repeated_three_times = 0
     for id in data:
-
         # count occurences of each character in the id string
         dict = {}
         for c in id:
@@ -43,9 +42,10 @@ def day02step01(data):
 # test data for part 2
 # data = ['abcde', 'fghij', 'klmno', 'pqrst', 'fguij', 'axcye', 'wvxyz']
 
+
 def day02step02(data):
-    firstID = ''
-    secondID = ''
+    firstID = ""
+    secondID = ""
     for a in data:
         for b in data:
             # let's compare the two strings
@@ -66,7 +66,7 @@ def day02step02(data):
             break
 
     # answer step 2
-    solution = firstID[:diffPos] + firstID[diffPos + 1:]
+    solution = firstID[:diffPos] + firstID[diffPos + 1 :]
     return solution
 
 

@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 20: Jurassic Jigsaw
+Advent of Code 2020
+Day 20: Jurassic Jigsaw
 """
 
 import math
@@ -103,11 +103,7 @@ def day20_part2(tiles):
         for r in range(grid_side * tile_n)
     ]
 
-    MONSTER = [
-        "                  # ",
-        "#    ##    ##    ###",
-        " #  #  #  #  #  #   "
-    ]
+    MONSTER = ["                  # ", "#    ##    ##    ###", " #  #  #  #  #  #   "]
 
     pattern_width = len(MONSTER[0])
     image_width = len(board[0])

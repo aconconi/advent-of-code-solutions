@@ -1,8 +1,7 @@
 """
-    Advent of Code 2020
-    Day 11: Seating System
+Advent of Code 2020
+Day 11: Seating System
 """
-
 
 OCCUPIED = "#"
 FREE = "L"

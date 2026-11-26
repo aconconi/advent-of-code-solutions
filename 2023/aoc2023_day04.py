@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 04: Scratchcards
+Advent of Code 2023
+Day 04: Scratchcards
 """
 
 import re
@@ -60,8 +60,7 @@ def day04_part2(cards):
         stack.extend(
             below
             for below in range(
-                current_card_id + 1,
-                current_card_id + matches[current_card_id] + 1
+                current_card_id + 1, current_card_id + matches[current_card_id] + 1
             )
             if below <= max_card_id
         )

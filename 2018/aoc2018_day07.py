@@ -5,10 +5,11 @@ def moveTask(t, source: set, dest: set):
     source.remove(t)
     dest.add(t)
 
+
 def backlog_from_data(backlog):
     for line in data:
-        t = line.split()[7] # id of *requiring* task
-        r = line.split()[1] # id of required task
+        t = line.split()[7]  # id of *requiring* task
+        r = line.split()[1]  # id of required task
         # add r to list of tasks required by t
         if t in requires:
             requires[t] += [r]
@@ -17,6 +18,7 @@ def backlog_from_data(backlog):
         # add any task showing up in input to the set of all tasks
         backlog.add(t)
         backlog.add(r)
+
 
 def isAvailable(t):
     if t not in requires:
@@ -30,20 +32,21 @@ def isAvailable(t):
 
 
 def day07step1():
-    solution = ''
+    solution = ""
     while backlog:
         # move available tasks from backlog set to available set
         for t in (t for t in backlog.copy() if isAvailable(t)):
             moveTask(t, backlog, available)
 
         # select first available task in sorted order
-        if (available):
+        if available:
             selected = min(available)
             # "perform" the task
             solution += selected
             moveTask(selected, available, completed)
 
     return solution
+
 
 class Task:
     def __init__(self, id, duration, dependencies):
@@ -74,18 +77,18 @@ class Worker:
     def reset(self):
         self.isIdle = True
         self.assignedTask = None
-        self.remainingTime  = 0
+        self.remainingTime = 0
 
     def assignTask(self, task, taskDuration):
         if task and taskDuration:
             self.assignedTask = task
-            self.remainingTime  = taskDuration
+            self.remainingTime = taskDuration
             self.isIdle = False
             moveTask(task, available, wip)
 
     def work(self, elapsed):
         global solution
-        assert(self.remainingTime >= elapsed)
+        assert self.remainingTime >= elapsed
         if self.remainingTime > 0:
             self.remainingTime -= elapsed
         if self.remainingTime == 0:
@@ -96,24 +99,27 @@ class Worker:
             self.reset()
 
 
-solution = ''
+solution = ""
+
+
 def day07step2(numWorkers, baseDuration):
 
     def first_available_task():
         return min(available) if available else None
 
     def task_duration(char):
-        return baseDuration + ord(char) - ord('A') + 1
+        return baseDuration + ord(char) - ord("A") + 1
 
     secs = 0
-    workers  = {Worker() for _ in range(numWorkers)}
+    workers = {Worker() for _ in range(numWorkers)}
 
     while backlog or available or wip:
-
         # get shortest completion time so that iteration can fast-forward
         activeWorkers = {w for w in workers if not w.isIdle}
         if activeWorkers:
-            timeIncrement = min(activeWorkers, key = lambda _ : _.remainingTime).remainingTime
+            timeIncrement = min(
+                activeWorkers, key=lambda _: _.remainingTime
+            ).remainingTime
         else:
             timeIncrement = 1
 
@@ -136,7 +142,8 @@ def day07step2(numWorkers, baseDuration):
 
         secs += timeIncrement
 
-    return solution, secs-1
+    return solution, secs - 1
+
 
 if __name__ == "__main__":
     # Part 1
@@ -145,10 +152,10 @@ if __name__ == "__main__":
     with open("data/day07.txt", "r") as data_file:
         data = data_file.read().splitlines()
 
-    backlog   = set()  # all tasks to be performed
+    backlog = set()  # all tasks to be performed
     available = set()  # only tasks ready for execution, subset of backlog
     completed = set()  # tasks already performed
-    requires  = {}
+    requires = {}
 
     backlog_from_data(backlog)
 

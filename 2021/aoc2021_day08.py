@@ -1,13 +1,12 @@
 """
-    Advent of Code 2021
-    Day 08: Seven Segment Search
+Advent of Code 2021
+Day 08: Seven Segment Search
 """
 
 from collections import Counter
 from itertools import permutations
 
 import pytest
-
 
 DIGITS = "abcefg cf acdeg acdfg bcdf abdfg abdefg acf abcdefg abcdfg"
 LETTERS = "abcdefg"

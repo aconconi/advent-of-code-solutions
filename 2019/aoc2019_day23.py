@@ -3,7 +3,6 @@
 
 from intcomputer import IntComputer
 
-
 WAIT_ADDR = 0
 WAIT_X = 1
 WAIT_Y = 2
@@ -19,11 +18,12 @@ def fixed_input():
     return -1
 
 
-class Node():
+class Node:
     def __init__(self, index, program, network):
         self.index = index
         self.computer = IntComputer(
-            program, [index], lambda: self.request_input(), self.emit)
+            program, [index], lambda: self.request_input(), self.emit
+        )
         self.network = network
         self.state = WAIT_ADDR
         self.packet_addr = None

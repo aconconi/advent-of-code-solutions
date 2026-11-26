@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 09: Mirage Maintenance
+Advent of Code 2023
+Day 09: Mirage Maintenance
 """
 
 from itertools import pairwise
@@ -15,7 +15,7 @@ def parse_input(file_name):
         ]
 
 
-def extrapolate(seq: list[int], backwards: bool=False) -> int:
+def extrapolate(seq: list[int], backwards: bool = False) -> int:
     if all(x == 0 for x in seq):
         return 0
     idx, sgn = (0, -1) if backwards else (-1, +1)

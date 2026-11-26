@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 02: Password Philosophy
+Advent of Code 2020
+Day 02: Password Philosophy
 """
 
 import re

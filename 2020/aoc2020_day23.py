@@ -1,7 +1,8 @@
 """
-    Advent of Code 2020
-    Day 23: Crab Cups
+Advent of Code 2020
+Day 23: Crab Cups
 """
+
 import array
 
 TEST_INPUT = "389125467"
@@ -77,7 +78,7 @@ def day23_part1(labels):
 
 
 def day23_part2(labels):
-    nxt = play(labels, cups=10 ** 6, moves=10 ** 7)
+    nxt = play(labels, cups=10**6, moves=10**7)
     return nxt[1] * nxt[nxt[1]]
 
 

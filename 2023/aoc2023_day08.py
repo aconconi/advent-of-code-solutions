@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 08: Haunted Wasteland
+Advent of Code 2023
+Day 08: Haunted Wasteland
 """
 
 from itertools import count, cycle

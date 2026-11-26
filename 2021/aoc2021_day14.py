@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 14: Extended Polymerization
+Advent of Code 2021
+Day 14: Extended Polymerization
 """
 
 from collections import Counter, defaultdict

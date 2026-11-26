@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 14: Parabolic Reflector Dish
+Advent of Code 2023
+Day 14: Parabolic Reflector Dish
 """
 
 import numpy as np

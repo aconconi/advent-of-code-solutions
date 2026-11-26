@@ -10,7 +10,7 @@ WEST = 3
 EAST = 4
 
 DIRS = [NORTH, SOUTH, WEST, EAST]
-DIRS_NAMES = {NORTH: 'N', SOUTH: 'S', WEST: 'W', EAST: 'E'}
+DIRS_NAMES = {NORTH: "N", SOUTH: "S", WEST: "W", EAST: "E"}
 REVERSE = {0: 0, NORTH: SOUTH, EAST: WEST, SOUTH: NORTH, WEST: EAST}
 
 # Status codes:
@@ -19,19 +19,19 @@ OK = 1
 OXYGEN = 2
 
 STATUS_CODES = {WALL, OK, OXYGEN}
-STATUS_NAMES = {WALL: 'Wall', OK: 'OK', OXYGEN: 'Oxygen!'}
+STATUS_NAMES = {WALL: "Wall", OK: "OK", OXYGEN: "Oxygen!"}
 
 
 def adjacents(p):
     (x, y) = p
     # movement commands: north (1), south (2), west (3), and east (4)
-    return [(x, y-1), (x, y+1), (x-1, y), (x+1, y)]
+    return [(x, y - 1), (x, y + 1), (x - 1, y), (x + 1, y)]
 
 
 def calc_adjacent(p, d):
     if d not in DIRS:  # { NORTH, EAST, SOUTH, WEST }
         raise Exception(f"Invalid direction: {d}")
-    return adjacents(p)[d-1]
+    return adjacents(p)[d - 1]
 
 
 def move_droid(d):
@@ -41,6 +41,8 @@ def move_droid(d):
     if r not in STATUS_CODES:
         raise Exception(f"Invalid status code: {r}")
     return r
+
+
 origin = (0, 0)
 visited = set()
 grid = {}
@@ -54,7 +56,7 @@ def depth_first_recursive(v, entrance, length):
         if w not in visited:
             r = move_droid(d)
             grid[w] = r
-            dist[w] = length+1
+            dist[w] = length + 1
             # if r == OXYGEN:
             # print(f"Oxygen found at {w} and length {length+1}!")
             if r in {OK, OXYGEN}:

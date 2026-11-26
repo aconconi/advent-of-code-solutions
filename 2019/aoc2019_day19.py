@@ -25,10 +25,10 @@ def render(screen):
         print("".join(row), r)
     for j in range(width):
         if j % 10 == 0:
-            print(str(j // 10) + ' ' * 9, end='')
+            print(str(j // 10) + " " * 9, end="")
     print()
     for j in range(width):
-        print(j % 10, end='')
+        print(j % 10, end="")
     print()
 
 
@@ -45,7 +45,7 @@ def day19part1(data):
         for y in range(0, 50):
             t = probe(x, y)
             c += t
-            grid[x, y] = '#' if t == 1 else '.'
+            grid[x, y] = "#" if t == 1 else "."
     return c
 
 
@@ -63,7 +63,7 @@ def day19part2(data):
         else:
             y += 1
 
-    return(x * 10000 + (y-99))
+    return x * 10000 + (y - 99)
 
 
 if __name__ == "__main__":

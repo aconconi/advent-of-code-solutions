@@ -2,7 +2,7 @@
 # Day 16: Flawed Frequency Transmission
 
 from collections import deque
-from itertools import chain, repeat, cycle
+from itertools import chain, cycle, repeat
 
 BASE_PATTERN = [0, 1, 0, -1]
 
@@ -22,13 +22,15 @@ def expand(pattern, n):
 
 
 def apply(pattern, signal):
-    return abs(sum(s * p for s, p in zip(signal, cycle(rotate_left(pattern))) if p)) % 10
+    return (
+        abs(sum(s * p for s, p in zip(signal, cycle(rotate_left(pattern))) if p)) % 10
+    )
 
 
 def phase(signal):
     r = []
     for i in range(len(signal)):
-        pattern = expand(BASE_PATTERN, i+1)
+        pattern = expand(BASE_PATTERN, i + 1)
         # pattern = deque([p for p in [0, 1, 0, -1] for _ in range(i+1)])
         r.append(apply(pattern, signal))
     return r
@@ -39,6 +41,7 @@ def day16part1(signal_str, phases):
     for _ in range(phases):
         signal = phase(signal)
     return list_to_string(signal)[:8]
+
 
 # def mul(k, n):
 #     return BASE_PATTERN[ (k % (n*4)) // n ]
@@ -54,8 +57,8 @@ def day16part2(signal_str):
     signal = [int(c) for c in signal_str] * 10000
     signal = signal[offset:]
     for _ in range(100):
-        for i in range(-2, -len(signal)-1, -1):
-            signal[i] = (signal[i] + signal[i+1]) % 10
+        for i in range(-2, -len(signal) - 1, -1):
+            signal[i] = (signal[i] + signal[i + 1]) % 10
 
     return list_to_string(signal[:8])
 
@@ -65,13 +68,13 @@ if __name__ == "__main__":
         data = data_file.readline().strip()
 
     # Test cases for part 1
-    assert day16part1('12345678', 4) == '01029498'
+    assert day16part1("12345678", 4) == "01029498"
 
-    assert day16part1('80871224585914546619083218645595', 100) == '24176176'
+    assert day16part1("80871224585914546619083218645595", 100) == "24176176"
 
-    assert day16part1('19617804207202209144916044189917', 100) == '73745418'
+    assert day16part1("19617804207202209144916044189917", 100) == "73745418"
 
-    assert day16part1('69317163492948606335995924319873', 100) == '52432133'
+    assert day16part1("69317163492948606335995924319873", 100) == "52432133"
 
     # Part 1
     print("Day 16 Part 1:")
@@ -79,11 +82,11 @@ if __name__ == "__main__":
     print(day16part1(data, 100))
 
     # Test cases for part 2
-    assert day16part2('03036732577212944063491565474664') == '84462026'
+    assert day16part2("03036732577212944063491565474664") == "84462026"
 
-    assert day16part2('02935109699940807407585447034323') == '78725270'
+    assert day16part2("02935109699940807407585447034323") == "78725270"
 
-    assert day16part2('03081770884921959731165446850517') == '53553731'
+    assert day16part2("03081770884921959731165446850517") == "53553731"
 
     # Part 2
     print("Day 16 Part 2:")

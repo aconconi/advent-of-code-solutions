@@ -3,17 +3,18 @@
 # test data
 # data = '2 3 0 3 10 11 12 1 1 0 1 99 2 1 1 2'.split()
 
+
 def day08part1():
     def nextNodeMetadataSum():
         sum = 0
 
         # read number of child nodes, must be >= 0
         nc = next(dataIter)
-        assert(nc >= 0)
+        assert nc >= 0
 
         # read number of metadata, must be >= 1
         nm = next(dataIter)
-        assert(nm >= 1)
+        assert nm >= 1
 
         # recursively read child nodes
         for _ in range(nc):
@@ -28,17 +29,18 @@ def day08part1():
     # the solution is the total metadata of the first node
     return nextNodeMetadataSum()
 
+
 def day08part2():
     def nextNodeValue():
         sum = 0
 
         # read number of child nodes, must be >= 0
         nc = next(dataIter)
-        assert (nc >= 0)
+        assert nc >= 0
 
         # read number of metadata, must be >= 1
         nm = next(dataIter)
-        assert (nm >= 1)
+        assert nm >= 1
 
         # recursively read child nodes and store their value
         childValues = []

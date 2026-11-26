@@ -1,8 +1,7 @@
 """
-    Advent of Code 2020
-    Day 09: Encoding Error
+Advent of Code 2020
+Day 09: Encoding Error
 """
-
 
 from collections import deque
 

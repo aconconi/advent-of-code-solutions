@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 03: Binary Diagnostic
+Advent of Code 2021
+Day 03: Binary Diagnostic
 """
 
 import operator

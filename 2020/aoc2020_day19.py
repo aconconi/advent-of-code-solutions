@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 19: Monster Messages
+Advent of Code 2020
+Day 19: Monster Messages
 """
 
 import re
@@ -12,14 +12,14 @@ def read_puzzle_input(file_name):
     rules = dict()
     for line in lines[:blank]:
         i, r = line.split(":")
-        rules[i]  = r.replace('"', "").strip()
+        rules[i] = r.replace('"', "").strip()
 
     return rules, lines[blank + 1 :]
 
 
 def build_regex(expr, rules):
     result = ""
-    for t in expr.split(' '):
+    for t in expr.split(" "):
         if t.isdigit():
             s = rules[t]
             par_left, par_right = ("(", ")") if "|" in s else ("", "")
@@ -54,8 +54,8 @@ if __name__ == "__main__":
     print(day19_part2(input_rules, input_message))
 
 
-
 # Test cases
+
 
 def test_day19_part1():
     rules, message = read_puzzle_input("data/day19_test.txt")

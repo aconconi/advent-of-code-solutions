@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 11: Cosmic Expansion
+Advent of Code 2023
+Day 11: Cosmic Expansion
 """
 
 from itertools import combinations

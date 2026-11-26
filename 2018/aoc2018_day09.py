@@ -3,6 +3,7 @@
 from collections import deque
 from itertools import cycle
 
+
 def day09part1(numPlayers, lastMarble):
     # init players score
     playerScore = [0 for _ in range(numPlayers)]
@@ -29,6 +30,7 @@ def day09part1(numPlayers, lastMarble):
 
     return max(playerScore)
 
+
 # test data
 # 10 players; last marble is worth 1618 points: high score is 1618
 # 13 players; last marble is worth 7999 points: high score is 146373
@@ -36,12 +38,12 @@ def day09part1(numPlayers, lastMarble):
 # 21 players; last marble is worth 6111 points: high score is 54718
 # 30 players; last marble is worth 5807 points: high score is 37305
 def test_day09part1():
-    assert(day09part1(9,25) == 32)
-    assert(day09part1(10,1618) == 8317)
-    assert(day09part1(13,7999) == 146373)
-    assert(day09part1(17,1104) == 2764)
-    assert(day09part1(21,6111) == 54718)
-    assert(day09part1(30,5807) == 37305)
+    assert day09part1(9, 25) == 32
+    assert day09part1(10, 1618) == 8317
+    assert day09part1(13, 7999) == 146373
+    assert day09part1(17, 1104) == 2764
+    assert day09part1(21, 6111) == 54718
+    assert day09part1(30, 5807) == 37305
 
 
 if __name__ == "__main__":

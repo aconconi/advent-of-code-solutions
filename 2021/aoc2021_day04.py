@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 04: Giant Squid
+Advent of Code 2021
+Day 04: Giant Squid
 """
 
 import pytest

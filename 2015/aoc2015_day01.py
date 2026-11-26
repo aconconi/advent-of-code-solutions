@@ -1,7 +1,8 @@
 """
-    Advent of Code 2015
-    Day 01: Not Quite Lisp
+Advent of Code 2015
+Day 01: Not Quite Lisp
 """
+
 
 def parse_input(file_name):
     with open(file_name, "r", encoding="ascii") as data_file:
@@ -11,13 +12,15 @@ def parse_input(file_name):
 def day01_part1(data):
     return data.count("(") - data.count(")")
 
+
 def day01_part2(data):
     floor = 0
-    for i, c in enumerate(data):    
+    for i, c in enumerate(data):
         floor += 1 if c == "(" else -1
         if floor == -1:
             break
     return i + 1
+
 
 if __name__ == "__main__":
     input_data = parse_input("data/day01.txt")

@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 10: Adapter Array
+Advent of Code 2020
+Day 10: Adapter Array
 """
 
 from collections import Counter

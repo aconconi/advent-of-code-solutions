@@ -1,11 +1,11 @@
 """
-    Advent of Code 2021
-    Day 17: Trick Shot
+Advent of Code 2021
+Day 17: Trick Shot
 """
 
 from itertools import product
-from re import findall
 from math import comb
+from re import findall
 
 import pytest
 

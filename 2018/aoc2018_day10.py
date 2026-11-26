@@ -1,6 +1,7 @@
 # Advent of Code - Day 10: The Stars Align
 
-from collections import namedtuple, Counter
+from collections import Counter, namedtuple
+
 
 class Point:
     def __init__(self, x, y, vx, vy):
@@ -21,7 +22,12 @@ class Point:
 def parse_points(data):
     points = []
     for line in data:
-        s = line.replace("position=<","").replace("> velocity=<",",").replace(">","").split(",")
+        s = (
+            line.replace("position=<", "")
+            .replace("> velocity=<", ",")
+            .replace(">", "")
+            .split(",")
+        )
         p = Point(int(s[0]), int(s[1]), int(s[2]), int(s[3]))
         points.append(p)
     return points
@@ -34,14 +40,14 @@ def day10part1():
         return max(yset) - min(yset) + 1
 
     def print_region():
-        top    = min({p.y for p in points})
+        top = min({p.y for p in points})
         bottom = max({p.y for p in points})
-        left   = min({p.x for p in points})
-        right  = max({p.x for p in points})
+        left = min({p.x for p in points})
+        right = max({p.x for p in points})
         for j in range(top, bottom + 1):
             for i in range(left, right + 1):
-                c = '#' if [p for p in points if p.x == i and p.y == j] else '.'
-                print(c, end='')
+                c = "#" if [p for p in points if p.x == i and p.y == j] else "."
+                print(c, end="")
             print()
 
     oldh = region_height()
@@ -67,6 +73,7 @@ def day10part1():
 
     print_region()
     return sec
+
 
 if __name__ == "__main__":
     # load data from puzzle input file

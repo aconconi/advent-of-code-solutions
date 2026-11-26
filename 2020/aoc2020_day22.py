@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 22: Crab Combat
+Advent of Code 2020
+Day 22: Crab Combat
 """
 
 

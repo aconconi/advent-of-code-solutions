@@ -2,21 +2,18 @@
 # Day 11: Sensor Boost
 
 from collections import defaultdict, deque
+
 from intcomputer import IntComputer
 
 WHITE = 1
 BLACK = 0
 
-INC = {'UP':    (0, -1),
-       'DOWN':  (0, +1),
-       'RIGHT': (+1, 0),
-       'LEFT':  (-1, 0)
-       }
+INC = {"UP": (0, -1), "DOWN": (0, +1), "RIGHT": (+1, 0), "LEFT": (-1, 0)}
 
 
 def paint(program, start_col):
     rx, ry = 0, 0
-    direction = deque(['UP', 'LEFT', 'DOWN', 'RIGHT'])
+    direction = deque(["UP", "LEFT", "DOWN", "RIGHT"])
     panels = defaultdict(lambda: BLACK)
 
     panels[(rx, ry)] = start_col
@@ -56,6 +53,7 @@ def paint(program, start_col):
 def day11part1(data):
     return len(paint(data, BLACK))
 
+
 # def day11part2(data):
 #     image = paint(data, WHITE)
 #     min_width = min(map(lambda x: x[0], image.keys()))
@@ -81,8 +79,9 @@ def day11part2(data):
     max_y = max(y for (x, y) in panels.keys())
 
     # shift panel coordinates and retain only white panels
-    panels = {(x - min_x, y - min_y): col for (x, y),
-              col in panels.items() if col == WHITE}
+    panels = {
+        (x - min_x, y - min_y): col for (x, y), col in panels.items() if col == WHITE
+    }
 
     # paint on canvas
     width = abs(max_x - min_x) + 1

@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 07: Handy Haversacks
+Advent of Code 2020
+Day 07: Handy Haversacks
 """
 
 rules = dict()
@@ -27,7 +27,9 @@ def day06_part1_iterative():
 # Recursive implementation for Part 1
 def day06_part1():
     def solve(solutions):
-        new_sols = {color for color in rules_quant if rules[color] & solutions} - solutions
+        new_sols = {
+            color for color in rules_quant if rules[color] & solutions
+        } - solutions
         return solutions | new_sols | (solve(new_sols) if new_sols else set())
 
     return len(solve({"shiny_gold"})) - 1

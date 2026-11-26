@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 11: Dumbo Octopus
+Advent of Code 2021
+Day 11: Dumbo Octopus
 """
 
 from itertools import count

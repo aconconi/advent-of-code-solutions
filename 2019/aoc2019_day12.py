@@ -1,8 +1,8 @@
 # Advent of Code 2019
 # Day 12: The N-Body Problem
 
-from itertools import permutations
 import operator
+from itertools import permutations
 from math import gcd
 
 # read input file and generate asteroids
@@ -21,31 +21,35 @@ testdata1 = [(-1, 0, 2), (2, -10, -7), (4, -8, 8), (3, 5, -1)]
 testdata2 = [(-8, -10, 0), (5, 5, 10), (2, -7, 3), (9, -8, -3)]
 
 
-class Moon():
+class Moon:
     def __init__(self, pos):
         self.pos = pos
         self.vel = (0, 0, 0)
 
     def __repr__(self):
-        return("pos=" + str(self.pos) + ", vel=" + str(self.vel))
+        return "pos=" + str(self.pos) + ", vel=" + str(self.vel)
 
     def apply_velocity(self):
         self.pos = tuple(map(operator.add, self.pos, self.vel))
 
     def pull_vector(self, other):
-        return tuple(map(lambda s, o: (o-s) // abs(o-s) if abs(o-s) else 0, self.pos, other.pos))
+        return tuple(
+            map(
+                lambda s, o: (o - s) // abs(o - s) if abs(o - s) else 0,
+                self.pos,
+                other.pos,
+            )
+        )
 
     def apply_gravity(self, other):
         # map(operator.add, self.vel, self.pull_vector(other))
         def pull(s, o):
-            return (o-s) // abs(o-s) if abs(o-s) else 0
+            return (o - s) // abs(o - s) if abs(o - s) else 0
 
         (x, y, z) = self.pos
         (other_x, other_y, other_z) = other.pos
         (vx, vy, vz) = self.vel
-        self.vel = (vx + pull(x, other_x),
-                    vy + pull(y, other_y),
-                    vz + pull(z, other_z))
+        self.vel = (vx + pull(x, other_x), vy + pull(y, other_y), vz + pull(z, other_z))
 
     def pot_energy(self):
         return sum(abs(comp) for comp in self.pos)
@@ -58,12 +62,12 @@ class Moon():
 
 
 def lcm(a, b):
-    return abs(a*b) // gcd(a, b)
+    return abs(a * b) // gcd(a, b)
 
 
 def tick(moons):
     # apply gravity
-    for (a, b) in permutations(moons, 2):
+    for a, b in permutations(moons, 2):
         a.apply_gravity(b)
 
     # apply velocity
@@ -107,8 +111,8 @@ def day12part2(data):
 if __name__ == "__main__":
     with open("data/day12.txt", "r") as data_file:
         for line in data_file.read().splitlines():
-            line = ''.join([c for c in line if c not in '<>xyz='])
-            (x, y, z) = (int(c) for c in line.split(','))
+            line = "".join([c for c in line if c not in "<>xyz="])
+            (x, y, z) = (int(c) for c in line.split(","))
             data.append((x, y, z))
 
     # Some test cases

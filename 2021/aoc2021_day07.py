@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 07: The Treachery of Whales
+Advent of Code 2021
+Day 07: The Treachery of Whales
 """
 
 from math import ceil, floor

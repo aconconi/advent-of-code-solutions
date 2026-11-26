@@ -2,33 +2,38 @@
 
 from collections import Counter
 
-def isReaction(a,b):
-    if a.lower() == b.lower() and \
-        ( a.isupper() and b.islower() or a.islower() and b.isupper() ):
+
+def isReaction(a, b):
+    if a.lower() == b.lower() and (
+        a.isupper() and b.islower() or a.islower() and b.isupper()
+    ):
         return True
     else:
         return False
 
+
 def remove_pair_at(s, i):
-    return s[:i] + s[i+2:]
+    return s[:i] + s[i + 2 :]
+
 
 # I could write a more efficient implementation that does not create intermediate strings
 def react(s):
     oldlen = newlen = len(s)
     startIndex = 0
-    while(True):
-        for i in range(startIndex, newlen-1):
+    while True:
+        for i in range(startIndex, newlen - 1):
             a = s[i]
-            b = s[i+1]
+            b = s[i + 1]
             if isReaction(a, b):
-                s = remove_pair_at(s,i)
+                s = remove_pair_at(s, i)
                 newlen = len(s)
-                startIndex = i-1 if i-1 > 0 else 0
+                startIndex = i - 1 if i - 1 > 0 else 0
                 break
-        if (oldlen == newlen):
+        if oldlen == newlen:
             return newlen
         else:
             oldlen = newlen
+
 
 if __name__ == "__main__":
     # load data from puzzle input file

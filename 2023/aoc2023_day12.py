@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 12: Hot Springs
+Advent of Code 2023
+Day 12: Hot Springs
 """
 
 from functools import cache

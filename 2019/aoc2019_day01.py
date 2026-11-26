@@ -1,5 +1,3 @@
-
-
 # to find the fuel required for a module,
 # take its mass, divide by three, round down, and subtract 2.
 def fuel(m):

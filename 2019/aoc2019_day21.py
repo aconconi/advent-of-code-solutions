@@ -3,7 +3,6 @@
 
 from intcomputer import IntComputer
 
-
 if __name__ == "__main__":
     # read input file into a list of integers
     # expecting just one line of comma separated integers
@@ -11,13 +10,15 @@ if __name__ == "__main__":
         data = [int(x) for x in data_file.read().split(",")]
 
     # Part 1
-    script = 'NOT A J\n' \
-            + 'NOT B T\n' \
-            + 'OR T J\n'  \
-            + 'NOT C T\n' \
-            + 'OR T J\n'  \
-            + 'AND D J\n' \
-            + 'WALK\n'
+    script = (
+        "NOT A J\n"
+        + "NOT B T\n"
+        + "OR T J\n"
+        + "NOT C T\n"
+        + "OR T J\n"
+        + "AND D J\n"
+        + "WALK\n"
+    )
 
     computer = IntComputer(data, [ord(c) for c in script])
 
@@ -32,14 +33,16 @@ if __name__ == "__main__":
     # Part 2
     print("Day 21 Part 2:")
 
-    script = 'NOT C J\n' \
-            + 'AND H J\n' \
-            + 'NOT B T\n' \
-            + 'OR T J\n'  \
-            + 'NOT A T\n' \
-            + 'OR T J\n'  \
-            + 'AND D J\n' \
-            + 'RUN\n'
+    script = (
+        "NOT C J\n"
+        + "AND H J\n"
+        + "NOT B T\n"
+        + "OR T J\n"
+        + "NOT A T\n"
+        + "OR T J\n"
+        + "AND D J\n"
+        + "RUN\n"
+    )
 
     computer.__init__(data, [ord(c) for c in script])
 

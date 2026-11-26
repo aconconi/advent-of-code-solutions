@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 12: Rain Risk
+Advent of Code 2020
+Day 12: Rain Risk
 """
 
 DIRS = {"N": (0, +1), "S": (0, -1), "E": (+1, 0), "W": (-1, 0)}

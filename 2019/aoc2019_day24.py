@@ -3,8 +3,8 @@
 
 from collections import defaultdict
 
-BUG = '#'
-EMPTY = '.'
+BUG = "#"
+EMPTY = "."
 SIZE = 5
 
 data = {}
@@ -12,7 +12,11 @@ data = {}
 
 def adjacents(pos):
     x, y = pos
-    return ((a, b) for (a, b) in {(x+1, y), (x-1, y), (x, y-1), (x, y+1)} if 0 <= a < SIZE and 0 <= b < SIZE)
+    return (
+        (a, b)
+        for (a, b) in {(x + 1, y), (x - 1, y), (x, y - 1), (x, y + 1)}
+        if 0 <= a < SIZE and 0 <= b < SIZE
+    )
 
 
 def num_adjacents(pos, grid):
@@ -21,8 +25,8 @@ def num_adjacents(pos, grid):
 
 def render(grid):
     for i, p in enumerate(grid):
-        print(grid[p], end='')
-        if not (i+1) % SIZE:
+        print(grid[p], end="")
+        if not (i + 1) % SIZE:
             print()
 
 
@@ -70,29 +74,32 @@ def num_adjacents2(pos, world):
         return 0
 
     # count on same level
-    adjacents2 = ((a, b, c) for (a, b, c) in {(x+1, y, z), (x-1, y, z), (x, y-1, z), (x, y+1, z)}
-                  if 0 <= a < SIZE and 0 <= b < SIZE and (a, b) != (2, 2))
+    adjacents2 = (
+        (a, b, c)
+        for (a, b, c) in {(x + 1, y, z), (x - 1, y, z), (x, y - 1, z), (x, y + 1, z)}
+        if 0 <= a < SIZE and 0 <= b < SIZE and (a, b) != (2, 2)
+    )
     ans += [world[x2, y2, z2] for x2, y2, z2 in adjacents2].count(BUG)
 
     # count on inner level
     if (x, y) == (2, 1):
-        ans += [world[(x2, 0, z+1)] for x2 in range(5)].count(BUG)
+        ans += [world[(x2, 0, z + 1)] for x2 in range(5)].count(BUG)
     elif (x, y) == (2, 3):
-        ans += [world[(x2, 4, z+1)] for x2 in range(5)].count(BUG)
+        ans += [world[(x2, 4, z + 1)] for x2 in range(5)].count(BUG)
     elif (x, y) == (1, 2):
-        ans += [world[(0, y2, z+1)] for y2 in range(5)].count(BUG)
+        ans += [world[(0, y2, z + 1)] for y2 in range(5)].count(BUG)
     elif (x, y) == (3, 2):
-        ans += [world[(4, y2, z+1)] for y2 in range(5)].count(BUG)
+        ans += [world[(4, y2, z + 1)] for y2 in range(5)].count(BUG)
 
     # count on outer level
     if (x, y, z) in [(x2, 0, z) for x2 in range(5)]:
-        ans += 1 if world[(2, 1, z-1)] == BUG else 0
+        ans += 1 if world[(2, 1, z - 1)] == BUG else 0
     if (x, y, z) in [(x2, 4, z) for x2 in range(5)]:
-        ans += 1 if world[(2, 3, z-1)] == BUG else 0
+        ans += 1 if world[(2, 3, z - 1)] == BUG else 0
     if (x, y, z) in [(0, y2, z) for y2 in range(5)]:
-        ans += 1 if world[(1, 2, z-1)] == BUG else 0
+        ans += 1 if world[(1, 2, z - 1)] == BUG else 0
     if (x, y, z) in [(4, y2, z) for y2 in range(5)]:
-        ans += 1 if world[(3, 2, z-1)] == BUG else 0
+        ans += 1 if world[(3, 2, z - 1)] == BUG else 0
 
     return ans
 
@@ -108,11 +115,11 @@ def evolve2(grid):
     if [grid[(x, y, min_level)] for x in range(5) for y in range(5)].count(BUG):
         for x in range(SIZE):
             for y in range(SIZE):
-                new[(x, y, min_level-1)] == EMPTY
+                new[(x, y, min_level - 1)] == EMPTY
     if [grid[(x, y, max_level)] for x in range(5) for y in range(5)].count(BUG):
         for x in range(SIZE):
             for y in range(SIZE):
-                new[(x, y, max_level+1)] == EMPTY
+                new[(x, y, max_level + 1)] == EMPTY
 
     for p in new:
         # print(f"assessing {p}")

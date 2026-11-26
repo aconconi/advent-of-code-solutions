@@ -17,8 +17,12 @@ class Rectangle:
             return False
 
     def overlap(self, other):
-        if self.containsPoint(other.x1, other.y1) or self.containsPoint(other.x1, other.y2) or \
-                self.containsPoint(other.x2, other.y1) or self.containsPoint(other.x2, other.y2):
+        if (
+            self.containsPoint(other.x1, other.y1)
+            or self.containsPoint(other.x1, other.y2)
+            or self.containsPoint(other.x2, other.y1)
+            or self.containsPoint(other.x2, other.y2)
+        ):
             return True
         else:
             return False
@@ -37,20 +41,20 @@ if __name__ == "__main__":
         data = data_file.read().splitlines()
 
     # parse data lines into an array of claims
-    Claim = namedtuple('Claim', ['id', 'x', 'y', 'w', 'h'])
+    Claim = namedtuple("Claim", ["id", "x", "y", "w", "h"])
     claims = []
     for line in data:
         s = line.split()
         id = int(s[0][1:])
-        x = int(s[2][:-1].split(',')[0])
-        y = int(s[2][:-1].split(',')[1])
-        w = int(s[3].split('x')[0])
-        h = int(s[3].split('x')[1])
+        x = int(s[2][:-1].split(",")[0])
+        y = int(s[2][:-1].split(",")[1])
+        w = int(s[3].split("x")[0])
+        h = int(s[3].split("x")[1])
         claims.append(Claim(id, x, y, w, h))
 
     # count points
     # claims = [Claim(100,1,1,1,1),Claim(140,1,1,1,1), Claim(200,3,2,5,4)]
-    Point = namedtuple('Point', ['x', 'y'])
+    Point = namedtuple("Point", ["x", "y"])
     countPoints = Counter()
 
     for c in claims:
@@ -82,5 +86,5 @@ if __name__ == "__main__":
             solClaims.remove(c)
 
     print("Day 03 Part 2:")
-    assert (len(solClaims) == 1)
+    assert len(solClaims) == 1
     print(solClaims[0].id)

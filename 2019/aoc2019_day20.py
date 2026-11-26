@@ -3,6 +3,7 @@
 
 
 from collections import deque
+
 import networkx as nx
 
 INF = float("inf")
@@ -66,7 +67,7 @@ def day20part2():
                     level += 1
 
             if (level, v) not in visited:
-                todo.append((level, v, steps+1))
+                todo.append((level, v, steps + 1))
                 visited.add((level, v))
 
 
@@ -82,16 +83,16 @@ if __name__ == "__main__":
     # Parse grid
     for y, line in enumerate(lines):
         for x, c in enumerate(line):
-            if c != '.':
+            if c != ".":
                 # keep only walkable nodes
                 graph.remove_node((x, y))
             else:
                 if line[x + 1].isupper():
                     # portal label on the right
-                    add_portal(line[x+1:x+3], (x, y))
+                    add_portal(line[x + 1 : x + 3], (x, y))
                 elif line[x - 1].isupper():
                     # portal label on the left
-                    add_portal(line[x-2:x], (x, y))
+                    add_portal(line[x - 2 : x], (x, y))
                 elif lines[y + 1][x].isupper():
                     # portal label below
                     add_portal(lines[y + 1][x] + lines[y + 2][x], (x, y))

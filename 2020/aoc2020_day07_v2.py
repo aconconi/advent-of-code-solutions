@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 07: Handy Haversacks
+Advent of Code 2020
+Day 07: Handy Haversacks
 """
 
 import re

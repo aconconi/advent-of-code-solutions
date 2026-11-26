@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 07: Camel Cards
+Advent of Code 2023
+Day 07: Camel Cards
 """
 
 from collections import Counter
@@ -45,12 +45,12 @@ def hand_rank(hand: str, use_jokers=False) -> tuple[tuple[int, ...], tuple[int, 
 
 
 def day07_part1(data):
-    sorted_hands = sorted(data, key=lambda x: (hand_rank(x[0])))
+    sorted_hands = sorted(data, key=lambda x: hand_rank(x[0]))
     return sum(i * bid for i, (hand, bid) in enumerate(sorted_hands, start=1))
 
 
 def day07_part2(data):
-    sorted_hands = sorted(data, key=lambda x: (hand_rank(x[0], use_jokers=True)))
+    sorted_hands = sorted(data, key=lambda x: hand_rank(x[0], use_jokers=True))
     return sum(i * bid for i, (hand, bid) in enumerate(sorted_hands, start=1))
 
 

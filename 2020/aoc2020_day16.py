@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 16: Ticket Translation
+Advent of Code 2020
+Day 16: Ticket Translation
 """
 
 import re
@@ -17,7 +17,7 @@ def read_puzzle_input(file_name):
         if re.match(r"^\d", line):
             # line is a ticket entry (because it starts with a digit)
             tickets.append([int(x) for x in line.split(",")])
-        elif (m := pattern_rule.match(line)) :
+        elif m := pattern_rule.match(line):
             # line is a rule, let's parse the rule
             rule = tuple(int(g) if g.isdigit() else g for g in m.groups())
             rules.append(rule)
@@ -26,7 +26,6 @@ def read_puzzle_input(file_name):
             # functs[f_name] = lambda x, a=p1, b=p2, c=p3, d=p4: a <= x <= b or c <= x <= d
 
     return tickets, rules
-
 
 
 def validate_field(rule, field):
@@ -45,10 +44,7 @@ def scan_error(ticket, rules):
 
 def validate_ticket(rules, ticket):
     """returns True if for each field in the ticket there is at least a rule that accepts that field"""
-    return all(
-        any(validate_field(rule, field) for rule in rules)
-        for field in ticket
-    )
+    return all(any(validate_field(rule, field) for rule in rules) for field in ticket)
 
 
 def day16_part1(tickets, rules):
@@ -90,7 +86,6 @@ def day16_part1(tickets, rules):
 #     )
 
 
-
 def day16_part2(tickets, rules):
     myticket = tickets[0]
     valid_tickets = [ticket for ticket in tickets if validate_ticket(rules, ticket)]
@@ -118,9 +113,7 @@ def day16_part2(tickets, rules):
 
     # order is now a bijective correspondance between field indexes and rules
     return prod(
-        myticket[i]
-        for i, rule in enumerate(assigned)
-        if rule.startswith("departure")
+        myticket[i] for i, rule in enumerate(assigned) if rule.startswith("departure")
     )
 
 

@@ -1,8 +1,8 @@
-from io import DEFAULT_BUFFER_SIZE
-from itertools import count
 import heapq
 from dataclasses import dataclass
 from enum import Enum
+from io import DEFAULT_BUFFER_SIZE
+from itertools import count
 from typing import Iterator
 
 

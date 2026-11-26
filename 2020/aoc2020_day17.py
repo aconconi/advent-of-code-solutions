@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 17: Conway Cubes
+Advent of Code 2020
+Day 17: Conway Cubes
 """
 
 from itertools import product
@@ -18,7 +18,7 @@ def read_puzzle_input(file_name):
 
 def neighbors(pos):
     for delta in product((-1, 0, +1), repeat=len(pos)):
-        if any (d for d in delta):
+        if any(d for d in delta):
             yield tuple(p + d for (p, d) in zip(pos, delta))
 
 

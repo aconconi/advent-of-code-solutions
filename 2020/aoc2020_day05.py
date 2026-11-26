@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 05: Binary Boarding
+Advent of Code 2020
+Day 05: Binary Boarding
 """
 
 

@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 12: Passage Pathing
+Advent of Code 2021
+Day 12: Passage Pathing
 """
 
 from collections import defaultdict

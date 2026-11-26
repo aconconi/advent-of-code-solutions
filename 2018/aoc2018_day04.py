@@ -1,9 +1,8 @@
 # Advent of Code - Day 4: Repose Record
 
-from collections import Counter, namedtuple, defaultdict
+from collections import Counter, defaultdict, namedtuple
 from enum import Enum
 from operator import itemgetter
-
 
 if __name__ == "__main__":
     # load data from puzzle input file
@@ -15,13 +14,14 @@ if __name__ == "__main__":
     # time stamps in input file are sortable as strings
     data.sort()
 
-    ShiftEvent = Enum('ShiftEvent', 'begin asleep awake')
+    ShiftEvent = Enum("ShiftEvent", "begin asleep awake")
+
     def event_from_string(s):
-        if s == 'Guard':
+        if s == "Guard":
             return ShiftEvent.begin
-        if s == 'falls':
+        if s == "falls":
             return ShiftEvent.asleep
-        if s == 'wakes':
+        if s == "wakes":
             return ShiftEvent.awake
         else:
             raise ValueError(f"Unknown event: {s}")
@@ -31,7 +31,7 @@ if __name__ == "__main__":
 
     for line in data:
         s = line.split()
-        date = s[0].split('1518-')[1]
+        date = s[0].split("1518-")[1]
 
         # sloppy parser, assumes events are always presented in a correct sequence
         ev = event_from_string(s[2])
@@ -62,10 +62,12 @@ if __name__ == "__main__":
     mostFreqCount = 0
     mostFreqMinute = 0
     for guardID in count:
-        mc = max(count[guardID].items(), key = itemgetter(1))[1] # most freq minute count
+        mc = max(count[guardID].items(), key=itemgetter(1))[1]  # most freq minute count
         if mc > mostFreqCount:
             mostFreqCount = mc
-            mostFreqMinute = max(count[guardID].items(), key=itemgetter(1))[0] # most freq minute index
+            mostFreqMinute = max(count[guardID].items(), key=itemgetter(1))[
+                0
+            ]  # most freq minute index
             mostFreqID = guardID
 
     solution = int(mostFreqID) * mostFreqMinute

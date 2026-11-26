@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 02: Cube Conundrum
+Advent of Code 2023
+Day 02: Cube Conundrum
 """
 
 import re

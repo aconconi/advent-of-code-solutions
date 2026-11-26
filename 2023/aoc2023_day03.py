@@ -1,6 +1,6 @@
 """
-    Advent of Code 2023
-    Day 03: Gear Ratios
+Advent of Code 2023
+Day 03: Gear Ratios
 """
 
 from itertools import product

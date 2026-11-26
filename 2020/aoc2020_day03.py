@@ -1,10 +1,9 @@
 """
-    Advent of Code 2020
-    Day 03: Toboggan Trajectory
+Advent of Code 2020
+Day 03: Toboggan Trajectory
 """
 
 from math import prod
-
 
 # def count_trees(data, right, down):
 #     width = len(data[0])

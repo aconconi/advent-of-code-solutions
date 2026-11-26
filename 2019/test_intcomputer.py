@@ -1,4 +1,5 @@
 import unittest
+
 from intcomputer import IntComputer
 
 
@@ -39,10 +40,57 @@ class TestIntComputer(unittest.TestCase):
             program = [3, 3, 1105, -1, 9, 1101, 0, 0, 12, 4, 12, 99, 1]
             computer = IntComputer(program, [i])
             computer.run()
-            self.assertEqual(computer.pop_output(),  (i != 0))
+            self.assertEqual(computer.pop_output(), (i != 0))
 
-        program = [3, 21, 1008, 21, 8, 20, 1005, 20, 22, 107, 8, 21, 20, 1006, 20, 31, 1106, 0, 36, 98, 0, 0, 1002, 21, 125,
-                   20, 4, 20, 1105, 1, 46, 104, 999, 1105, 1, 46, 1101, 1000, 1, 20, 4, 20, 1105, 1, 46, 98, 99]
+        program = [
+            3,
+            21,
+            1008,
+            21,
+            8,
+            20,
+            1005,
+            20,
+            22,
+            107,
+            8,
+            21,
+            20,
+            1006,
+            20,
+            31,
+            1106,
+            0,
+            36,
+            98,
+            0,
+            0,
+            1002,
+            21,
+            125,
+            20,
+            4,
+            20,
+            1105,
+            1,
+            46,
+            104,
+            999,
+            1105,
+            1,
+            46,
+            1101,
+            1000,
+            1,
+            20,
+            4,
+            20,
+            1105,
+            1,
+            46,
+            98,
+            99,
+        ]
         a = {7: 999, 8: 1000, 9: 1001}
         for i in [7, 8, 9]:
             computer = IntComputer(program, [i])
@@ -52,12 +100,47 @@ class TestIntComputer(unittest.TestCase):
     # Test cases from Day 9
 
     def test_day9_test1(self):
-        program = [109, 1, 204, -1, 1001, 100, 1,
-                   100, 1008, 100, 16, 101, 1006, 101, 0, 99]
+        program = [
+            109,
+            1,
+            204,
+            -1,
+            1001,
+            100,
+            1,
+            100,
+            1008,
+            100,
+            16,
+            101,
+            1006,
+            101,
+            0,
+            99,
+        ]
         computer = IntComputer(program, [1])
         computer.run()
-        self.assertTrue(computer.output_buffer == [
-                        109, 1, 204, -1, 1001, 100, 1, 100, 1008, 100, 16, 101, 1006, 101, 0, 99])
+        self.assertTrue(
+            computer.output_buffer
+            == [
+                109,
+                1,
+                204,
+                -1,
+                1001,
+                100,
+                1,
+                100,
+                1008,
+                100,
+                16,
+                101,
+                1006,
+                101,
+                0,
+                99,
+            ]
+        )
 
     def test_day9_test2(self):
         program = [1102, 34915192, 34915192, 7, 4, 7, 99, 0]

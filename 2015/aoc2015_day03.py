@@ -1,6 +1,6 @@
 """
-    Advent of Code 2015
-    Day 03: Perfectly Spherical Houses in a Vacuum
+Advent of Code 2015
+Day 03: Perfectly Spherical Houses in a Vacuum
 """
 
 from functools import reduce
@@ -12,10 +12,10 @@ def parse_input(file_name):
 
 
 move = {
-    "^" : lambda pos: (pos[0], pos[1] + 1),
-    "v" : lambda pos: (pos[0], pos[1] - 1),
-    ">" : lambda pos: (pos[0] + 1, pos[1]),
-    "<" : lambda pos: (pos[0] - 1, pos[1])
+    "^": lambda pos: (pos[0], pos[1] + 1),
+    "v": lambda pos: (pos[0], pos[1] - 1),
+    ">": lambda pos: (pos[0] + 1, pos[1]),
+    "<": lambda pos: (pos[0] - 1, pos[1]),
 }
 
 
@@ -34,7 +34,7 @@ def day03_part1(data):
 
 
 def day03_part1(data):
-    _, houses = reduce(step, data, ((0,0), set()))
+    _, houses = reduce(step, data, ((0, 0), set()))
     # pos = 0, 0
     # houses = {pos}
     # for d in data:

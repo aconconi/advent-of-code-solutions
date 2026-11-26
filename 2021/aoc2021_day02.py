@@ -1,6 +1,6 @@
 """
-    Advent of Code 2021
-    Day 02: Dive!
+Advent of Code 2021
+Day 02: Dive!
 """
 
 import pytest

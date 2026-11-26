@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 01: Report Repair
+Advent of Code 2020
+Day 01: Report Repair
 """
 
 
@@ -23,8 +23,10 @@ def day01_part02(numbers):
 #     def test_2(self):
 #         self.assertEqual(241861950, day01_part02([1721, 979, 366, 299, 675, 1456]))
 
+
 def test_day01_part1():
     assert day01_part01([1721, 979, 366, 299, 675, 1456]) == 514579
+
 
 def test_day01_part2():
     assert day01_part02([1721, 979, 366, 299, 675, 1456]) == 241861950

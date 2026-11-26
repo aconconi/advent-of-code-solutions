@@ -2,7 +2,7 @@
 # Day 9: Sensor Boost
 
 
-class IntComputer():
+class IntComputer:
     def __init__(self, program, input_values=[]):
         self.mem = {i: v for i, v in enumerate(program)}
         self.pc = 0
@@ -25,30 +25,30 @@ class IntComputer():
     def run(self):
 
         def par(i):
-            mode = self.command[3-i]
-            par = mem_read(self.pc+i)
-            if mode == '0':
+            mode = self.command[3 - i]
+            par = mem_read(self.pc + i)
+            if mode == "0":
                 # Position mode
                 return mem_read(par)
-            elif mode == '1':
+            elif mode == "1":
                 # Immediate mode
                 return par
-            elif mode == '2':
+            elif mode == "2":
                 # Relative mode
                 return mem_read(self.relative_base + par)
             else:
                 raise Exception("Unknown read mode: {mode}")
 
         def w_par(i):
-            mode = self.command[3-i]
-            par = mem_read(self.pc+i)
-            if mode == '0':
+            mode = self.command[3 - i]
+            par = mem_read(self.pc + i)
+            if mode == "0":
                 # Position mode
                 return par
-            elif mode == '1':
+            elif mode == "1":
                 # Immediate mode
                 raise Exception("Invalid write mode: {mode}")
-            elif mode == '2':
+            elif mode == "2":
                 # Relative mode
                 return self.relative_base + par
             else:
@@ -68,7 +68,7 @@ class IntComputer():
         while self.mem[self.pc] != 99:
             # pad string with 0 so that it's always 5 digits
             self.command = str(self.mem[self.pc]).zfill(5)
-            opcode = int(self.command[3:])   # opcode is two rightmost digits
+            opcode = int(self.command[3:])  # opcode is two rightmost digits
             i += 1
             # print("step", i, "command", self.command[3:], self.command[2], self.command[1], self.command[0])
             if opcode in [1, 2]:
@@ -91,11 +91,11 @@ class IntComputer():
             elif opcode == 5:
                 # Operation: jump-if-true
                 a, b = par(1), par(2)
-                self.pc = b if a != 0 else self.pc+3
+                self.pc = b if a != 0 else self.pc + 3
             elif opcode == 6:
                 # Operation: jump-if-false
                 a, b = par(1), par(2)
-                self.pc = b if a == 0 else self.pc+3
+                self.pc = b if a == 0 else self.pc + 3
             elif opcode == 7:
                 # Operation: less-than
                 a, b, c = par(1), par(2), w_par(3)
@@ -132,8 +132,24 @@ def day09part2(program):
 
 
 # Test cases for Part 1
-test_program1 = [109, 1, 204, -1, 1001, 100, 1,
-                 100, 1008, 100, 16, 101, 1006, 101, 0, 99]
+test_program1 = [
+    109,
+    1,
+    204,
+    -1,
+    1001,
+    100,
+    1,
+    100,
+    1008,
+    100,
+    16,
+    101,
+    1006,
+    101,
+    0,
+    99,
+]
 test_program2 = [1102, 34915192, 34915192, 7, 4, 7, 99, 0]
 test_program3 = [104, 1125899906842624, 99]
 

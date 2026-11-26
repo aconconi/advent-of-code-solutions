@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 19: Monster Messages
+Advent of Code 2020
+Day 19: Monster Messages
 """
 
 from lark import Lark
@@ -9,8 +9,7 @@ from lark.exceptions import UnexpectedEOF, UnexpectedInput
 
 def format_rule(line):
     return " ".join(
-        "expr" + t if t.isdigit() else t
-        for t in line.replace(":", " :").split(" ")
+        "expr" + t if t.isdigit() else t for t in line.replace(":", " :").split(" ")
     )
 
 
@@ -29,7 +28,7 @@ def day19_part1(rules, message):
     for line in message:
         try:
             parser.parse(line)
-        except (UnexpectedEOF, UnexpectedInput):
+        except UnexpectedEOF, UnexpectedInput:
             matching -= 1
 
     return matching

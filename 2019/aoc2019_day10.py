@@ -1,10 +1,10 @@
 # Advent of Code 2019
 # Day 10: Monitoring Station
 
-from collections import namedtuple
 import math
+from collections import namedtuple
 
-Point = namedtuple('Point', 'x y')
+Point = namedtuple("Point", "x y")
 
 asteroids = set()
 
@@ -23,11 +23,13 @@ def between(p1, p2):
     (sx, sy) = normalize(dx, dy)
 
     if sx and sy:
-        return (Point(x, y) for x, y in zip(range(x1+sx, x2, sx), range(y1+sy, y2, sy)))
+        return (
+            Point(x, y) for x, y in zip(range(x1 + sx, x2, sx), range(y1 + sy, y2, sy))
+        )
     elif sx:
-        return (Point(x, y1) for x in range(x1+sx, x2, sx))
+        return (Point(x, y1) for x in range(x1 + sx, x2, sx))
     else:
-        return (Point(x1, y) for y in range(y1+sy, y2, sy))
+        return (Point(x1, y) for y in range(y1 + sy, y2, sy))
 
 
 def see_each_other(p1, p2):
@@ -79,9 +81,8 @@ def angle_between(p1, p2):
 
 def day10part2():
     station = find_station()
-    visible = sorted(visibile_from(station),
-                     key=lambda z: angle_between(station, z))
-    sol = visible[200-1]
+    visible = sorted(visibile_from(station), key=lambda z: angle_between(station, z))
+    sol = visible[200 - 1]
     return sol.x * 100 + sol.y
 
 
@@ -90,7 +91,7 @@ if __name__ == "__main__":
     with open("data/day10.txt", "r") as data_file:
         for y, line in enumerate(data_file):
             for x, c in enumerate(line.strip()):
-                if c == '#' or c == 'X':
+                if c == "#" or c == "X":
                     asteroids.add(Point(x, y))
 
     print("Day 10 Part 1:")

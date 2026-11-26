@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 08: Handheld Halting
+Advent of Code 2020
+Day 08: Handheld Halting
 """
 
 import pytest

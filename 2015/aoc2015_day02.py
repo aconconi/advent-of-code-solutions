@@ -1,6 +1,6 @@
 """
-    Advent of Code 2015
-    Day 02: I Was Told There Would Be No Math
+Advent of Code 2015
+Day 02: I Was Told There Would Be No Math
 """
 
 import re

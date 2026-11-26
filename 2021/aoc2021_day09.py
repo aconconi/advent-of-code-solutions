@@ -1,8 +1,7 @@
 """
-    Advent of Code 2021
-    Day 09: Smoke Basin
+Advent of Code 2021
+Day 09: Smoke Basin
 """
-
 
 import pytest
 

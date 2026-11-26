@@ -1,6 +1,6 @@
 """
-    Advent of Code 2020
-    Day 25: Combo Breaker
+Advent of Code 2020
+Day 25: Combo Breaker
 """
 
 SUBJECT = 7

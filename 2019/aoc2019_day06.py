@@ -1,5 +1,3 @@
-
-
 def add_parent_child(tree, a, b):
     if a not in tree:
         tree[a] = [b]
@@ -12,7 +10,7 @@ def add_parent_child(tree, a, b):
 def build_tree_from_data(data):
     tree = {}
     for line in data:
-        add_parent_child(tree, line.split(')')[0], line.split(')')[1])
+        add_parent_child(tree, line.split(")")[0], line.split(")")[1])
     return tree
 
 
@@ -33,7 +31,7 @@ def parent(tree, node):
     try:
         return next(gen)
     except StopIteration:
-    	return None
+        return None
 
 
 def ancestors(tree, node):
@@ -47,12 +45,12 @@ def ancestors(tree, node):
 
 def day01part1(data):
     tree = build_tree_from_data(data)
-    return sum(bfs_graph(tree, 'COM').values())
+    return sum(bfs_graph(tree, "COM").values())
 
 
 def day01part2(data, a, b):
     tree = build_tree_from_data(data)
-    depth = bfs_graph(tree, 'COM')
+    depth = bfs_graph(tree, "COM")
     common = [v for v in ancestors(tree, a) if v in ancestors(tree, b)]
     # nearest ancestor is ancestor with highest depth
     nearest = max(common, key=lambda x: depth[x])
@@ -60,9 +58,20 @@ def day01part2(data, a, b):
 
 
 # Some tests
-test_data1 = ['COM)B', 'B)C', 'C)D', 'D)E', 'E)F',
-              'B)G', 'G)H', 'D)I', 'E)J', 'J)K', 'K)L']
-test_data2 = test_data1 + ['K)YOU', 'I)SAN']
+test_data1 = [
+    "COM)B",
+    "B)C",
+    "C)D",
+    "D)E",
+    "E)F",
+    "B)G",
+    "G)H",
+    "D)I",
+    "E)J",
+    "J)K",
+    "K)L",
+]
+test_data2 = test_data1 + ["K)YOU", "I)SAN"]
 
 
 if __name__ == "__main__":
@@ -75,7 +84,7 @@ if __name__ == "__main__":
 
     assert day01part1(test_data1) == 42
 
-    assert day01part2(test_data2, 'YOU', 'SAN') == 4
+    assert day01part2(test_data2, "YOU", "SAN") == 4
 
     # Part 1
     print("Day 06 Part 1:")
@@ -85,4 +94,4 @@ if __name__ == "__main__":
     # Part 2
     print("Day 06 Part 2:")
 
-    print(day01part2(data, 'YOU', 'SAN'))
+    print(day01part2(data, "YOU", "SAN"))
