@@ -5,9 +5,6 @@
 # read input file into an array of integers
 # expecting just one line of comma separated integers
 data = []
-with open("data/day03.txt", "r") as data_file:
-    for line in data_file.read().splitlines():
-        data.append(line)
 
 # taxicab aka Manhattan distance
 def taxicab_distance(x1, y1, x2, y2):
@@ -66,10 +63,17 @@ def test_part2():
                       "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7") == 410
 
 
-# Part 1
-print("Day 03 Part 1:")
-print(day03part1(data[0], data[1]))
+if __name__ == "__main__":
+    with open("data/day03.txt", "r") as data_file:
+        for line in data_file.read().splitlines():
+            data.append(line)
 
-# Part 2
-print("Day 03 Part 2:")
-print(day03part2(data[0], data[1]))
+    # Part 1
+    print("Day 03 Part 1:")
+
+    print(day03part1(data[0], data[1]))
+
+    # Part 2
+    print("Day 03 Part 2:")
+
+    print(day03part2(data[0], data[1]))

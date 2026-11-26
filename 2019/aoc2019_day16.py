@@ -4,9 +4,6 @@
 from collections import deque
 from itertools import chain, repeat, cycle
 
-with open("data/day16.txt", "r") as data_file:
-    data = data_file.readline().strip()
-
 BASE_PATTERN = [0, 1, 0, -1]
 
 
@@ -63,22 +60,32 @@ def day16part2(signal_str):
     return list_to_string(signal[:8])
 
 
-# Test cases for part 1
-assert day16part1('12345678', 4) == '01029498'
-assert day16part1('80871224585914546619083218645595', 100) == '24176176'
-assert day16part1('19617804207202209144916044189917', 100) == '73745418'
-assert day16part1('69317163492948606335995924319873', 100) == '52432133'
+if __name__ == "__main__":
+    with open("data/day16.txt", "r") as data_file:
+        data = data_file.readline().strip()
 
-# Part 1
-print("Day 16 Part 1:")
-print(day16part1(data, 100))
+    # Test cases for part 1
+    assert day16part1('12345678', 4) == '01029498'
 
+    assert day16part1('80871224585914546619083218645595', 100) == '24176176'
 
-# Test cases for part 2
-assert day16part2('03036732577212944063491565474664') == '84462026'
-assert day16part2('02935109699940807407585447034323') == '78725270'
-assert day16part2('03081770884921959731165446850517') == '53553731'
+    assert day16part1('19617804207202209144916044189917', 100) == '73745418'
 
-# Part 2
-print("Day 16 Part 2:")
-print(day16part2(data))
+    assert day16part1('69317163492948606335995924319873', 100) == '52432133'
+
+    # Part 1
+    print("Day 16 Part 1:")
+
+    print(day16part1(data, 100))
+
+    # Test cases for part 2
+    assert day16part2('03036732577212944063491565474664') == '84462026'
+
+    assert day16part2('02935109699940807407585447034323') == '78725270'
+
+    assert day16part2('03081770884921959731165446850517') == '53553731'
+
+    # Part 2
+    print("Day 16 Part 2:")
+
+    print(day16part2(data))

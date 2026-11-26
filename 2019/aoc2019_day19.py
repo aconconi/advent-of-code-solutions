@@ -3,11 +3,6 @@
 
 from intcomputer import IntComputer
 
-# read input file into a list of integers
-# expecting just one line of comma separated integers
-with open("data/day19.txt", "r") as data_file:
-    data = [int(x) for x in data_file.read().split(",")]
-
 
 def render(screen):
     min_x = min(x for (x, y) in screen.keys())
@@ -51,7 +46,6 @@ def day19part1(data):
             t = probe(x, y)
             c += t
             grid[x, y] = '#' if t == 1 else '.'
-    render(grid)
     return c
 
 
@@ -72,12 +66,20 @@ def day19part2(data):
     return(x * 10000 + (y-99))
 
 
-computer = IntComputer(data)
+if __name__ == "__main__":
+    # read input file into a list of integers
+    # expecting just one line of comma separated integers
+    with open("data/day19.txt", "r") as data_file:
+        data = [int(x) for x in data_file.read().split(",")]
 
-# Part 1
-print("Day 19 Part 1:")
-print(day19part1(data))
+    computer = IntComputer(data)
 
-# Part 2
-print("Day 19 Part 2:")
-print(day19part2(data))
+    # Part 1
+    print("Day 19 Part 1:")
+
+    print(day19part1(data))
+
+    # Part 2
+    print("Day 19 Part 2:")
+
+    print(day19part2(data))

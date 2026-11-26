@@ -21,37 +21,8 @@ def adjacents(p):
     (x, y) = p
     return [(x, y-1), (x, y+1), (x-1, y), (x+1, y)]
 
-
-# read input file into a list of integers
-# expecting just one line of comma separated integers
-with open("data/day17.txt", "r") as data_file:
-    data = [int(x) for x in data_file.read().split(",")]
-
-computer = IntComputer(data, [])
-computer.run()
-
 grid = {}
-x, y = 0, 0
 robot_loc = None
-robot_dir = None
-for c in [chr(a) for a in computer.output_buffer]:
-    if c != '\n':
-        print(c, end='')
-        if c != SPACE:
-            grid[(x, y)] = '#'
-            if c in ROBOT_DIRS:
-                (rx, ry) = (x, y)
-                robot_dir = c
-        x += 1
-    else:
-        y += 1
-        x = 0
-        print()
-
-# Part 1
-intersections = [t for t in grid if all([z in grid for z in adjacents(t)])]
-print("Day 17 Part 1:")
-print(sum(x*y for (x, y) in intersections))
 
 
 def encode(s):
@@ -64,23 +35,69 @@ def encode(s):
     return r
 
 
-# Some test cases for encode function
-assert encode(['A', 'B', 'C', 'B', 'A', 'C']) == [
-    65, 44, 66, 44, 67, 44, 66, 44, 65, 44, 67, 10]
-assert encode(['R', '8', 'R', '8']) == [82, 44, 56, 44, 82, 44, 56, 10]
-assert encode(['R', '4', 'R', '4', 'R', '8']) == [
-    82, 44, 52, 44, 82, 44, 52, 44, 82, 44, 56, 10]
-assert encode(['L', '6', 'L', '2']) == [76, 44, 54, 44, 76, 44, 50, 10]
+if __name__ == "__main__":
+    # read input file into a list of integers
+    # expecting just one line of comma separated integers
+    with open("data/day17.txt", "r") as data_file:
+        data = [int(x) for x in data_file.read().split(",")]
 
-# Part 2
-assert data[0] == 1
-data[0] = 2
-computer = IntComputer(data, [])
-seq_main = encode(['A', 'B', 'A', 'C', 'A', 'B', 'C', 'B', 'C', 'B'])
-seq_a = encode(['R', '10', 'R', '10', 'R', '6', 'R', '4'])
-seq_b = encode(['R', '10', 'R', '10', 'L', '4'])
-seq_c = encode(['R', '4', 'L', '4', 'L', '10', 'L', '10'])
-computer.input_buffer = seq_main + seq_a + seq_b + seq_c + encode('n')
-computer.run()
-print("Day 17 Part 2:")
-print(computer.output_buffer[-1])
+    computer = IntComputer(data, [])
+
+    computer.run()
+
+    x, y = 0, 0
+
+    robot_dir = None
+
+    for c in [chr(a) for a in computer.output_buffer]:
+        if c != '\n':
+            if c != SPACE:
+                grid[(x, y)] = '#'
+                if c in ROBOT_DIRS:
+                    (rx, ry) = (x, y)
+                    robot_dir = c
+            x += 1
+        else:
+            y += 1
+            x = 0
+
+    # Part 1
+    intersections = [t for t in grid if all([z in grid for z in adjacents(t)])]
+
+    print("Day 17 Part 1:")
+
+    print(sum(x*y for (x, y) in intersections))
+
+    # Some test cases for encode function
+    assert encode(['A', 'B', 'C', 'B', 'A', 'C']) == [
+        65, 44, 66, 44, 67, 44, 66, 44, 65, 44, 67, 10]
+
+    assert encode(['R', '8', 'R', '8']) == [82, 44, 56, 44, 82, 44, 56, 10]
+
+    assert encode(['R', '4', 'R', '4', 'R', '8']) == [
+        82, 44, 52, 44, 82, 44, 52, 44, 82, 44, 56, 10]
+
+    assert encode(['L', '6', 'L', '2']) == [76, 44, 54, 44, 76, 44, 50, 10]
+
+    # Part 2
+    assert data[0] == 1
+
+    data[0] = 2
+
+    computer = IntComputer(data, [])
+
+    seq_main = encode(['A', 'B', 'A', 'C', 'A', 'B', 'C', 'B', 'C', 'B'])
+
+    seq_a = encode(['R', '10', 'R', '10', 'R', '6', 'R', '4'])
+
+    seq_b = encode(['R', '10', 'R', '10', 'L', '4'])
+
+    seq_c = encode(['R', '4', 'L', '4', 'L', '10', 'L', '10'])
+
+    computer.input_buffer = seq_main + seq_a + seq_b + seq_c + encode('n')
+
+    computer.run()
+
+    print("Day 17 Part 2:")
+
+    print(computer.output_buffer[-1])

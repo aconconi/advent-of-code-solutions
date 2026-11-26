@@ -3,11 +3,6 @@
 
 from intcomputer import IntComputer
 
-# read input file into a list of integers
-# expecting just one line of comma separated integers
-with open("data/day15.txt", "r") as data_file:
-    data = [int(x) for x in data_file.read().split(",")]
-
 # Movement commands: north (1), south (2), west (3), and east (4)
 NORTH = 1
 SOUTH = 2
@@ -46,15 +41,10 @@ def move_droid(d):
     if r not in STATUS_CODES:
         raise Exception(f"Invalid status code: {r}")
     return r
-
-
-computer = IntComputer(data, [], lambda: print("mi ha chiamato"))
 origin = (0, 0)
 visited = set()
 grid = {}
 dist = {}
-grid[origin] = OK
-grid[0] = 0
 
 
 def depth_first_recursive(v, entrance, length):
@@ -73,14 +63,6 @@ def depth_first_recursive(v, entrance, length):
     # important! the droid must also backtrack along with the search algorithm (if not at origin)
     if entrance != 0:
         move_droid(REVERSE[entrance])
-
-
-# Part 1
-depth_first_recursive((origin), 0, 0)
-all_oxygen = [x for x in grid if grid[x] == OXYGEN]
-oxygen_loc = all_oxygen[0]
-print("Day 15 Part 1:")
-print(dist[oxygen_loc])
 
 
 def flood_fill(v, target, replacement, dist, max_dist_reached):
@@ -102,7 +84,32 @@ def flood_fill(v, target, replacement, dist, max_dist_reached):
     return max_dist_reached
 
 
-# Part 2
-print("Day 15 Part 2:")
-grid[oxygen_loc] = OK
-print(flood_fill(oxygen_loc, OK, OXYGEN, 0, 0))
+if __name__ == "__main__":
+    # read input file into a list of integers
+    # expecting just one line of comma separated integers
+    with open("data/day15.txt", "r") as data_file:
+        data = [int(x) for x in data_file.read().split(",")]
+
+    computer = IntComputer(data, [], lambda: print("mi ha chiamato"))
+
+    grid[origin] = OK
+
+    grid[0] = 0
+
+    # Part 1
+    depth_first_recursive((origin), 0, 0)
+
+    all_oxygen = [x for x in grid if grid[x] == OXYGEN]
+
+    oxygen_loc = all_oxygen[0]
+
+    print("Day 15 Part 1:")
+
+    print(dist[oxygen_loc])
+
+    # Part 2
+    print("Day 15 Part 2:")
+
+    grid[oxygen_loc] = OK
+
+    print(flood_fill(oxygen_loc, OK, OXYGEN, 0, 0))

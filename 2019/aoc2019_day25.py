@@ -4,12 +4,6 @@
 from intcomputer import IntComputer
 
 
-# read input file into a list of integers
-# expecting just one line of comma separated integers
-with open("data/day25.txt", "r") as data_file:
-    data = [int(x) for x in data_file.read().split(",")]
-
-
 def provide_input():
     command = input()
     for c in command:
@@ -17,19 +11,27 @@ def provide_input():
     return ord('\n')
 
 
-computer = IntComputer(data, [], provide_input)
-while True:
-    terminated = computer.step_until_output()
-    if computer.output_buffer:
-        print(chr(computer.pop_output()), end='')
-    if terminated:
-        print("Program halted.")
-        break
+if __name__ == "__main__":
+    # read input file into a list of integers
+    # expecting just one line of comma separated integers
+    with open("data/day25.txt", "r") as data_file:
+        data = [int(x) for x in data_file.read().split(",")]
 
-# Played manually, got past the sensor with this set of items:
-# - food ration
-# - fixed point
-# - semiconductor
-# - planetoid
+    computer = IntComputer(data, [], provide_input)
 
-# on the keypad at the main airlock."
+    # interactive: play the text adventure from the keyboard
+    print("Day 25 Part 1:")
+
+    while True:
+        terminated = computer.step_until_output()
+        if computer.output_buffer:
+            print(chr(computer.pop_output()), end='')
+        if terminated:
+            print("Program halted.")
+            break
+
+    # Played manually, got past the sensor with this set of items:
+    # - food ration
+    # - fixed point
+    # - semiconductor
+    # - planetoid

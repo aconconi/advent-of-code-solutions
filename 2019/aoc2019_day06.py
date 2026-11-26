@@ -1,10 +1,3 @@
-# Advent of Code 2019
-# Day 6: Universal Orbit Map
-
-# read input file into a list of integers
-# expecting just one line of comma separated integers
-with open("data/day06.txt", "r") as data_file:
-    data = [line.strip() for line in data_file]
 
 
 def add_parent_child(tree, a, b):
@@ -69,14 +62,27 @@ def day01part2(data, a, b):
 # Some tests
 test_data1 = ['COM)B', 'B)C', 'C)D', 'D)E', 'E)F',
               'B)G', 'G)H', 'D)I', 'E)J', 'J)K', 'K)L']
-assert day01part1(test_data1) == 42
 test_data2 = test_data1 + ['K)YOU', 'I)SAN']
-assert day01part2(test_data2, 'YOU', 'SAN') == 4
 
-# Part 1
-print("Day 06 Part 1:")
-print(day01part1(data))
 
-# Part 2
-print("Day 06 Part 2:")
-print(day01part2(data, 'YOU', 'SAN'))
+if __name__ == "__main__":
+    # Advent of Code 2019
+    # Day 6: Universal Orbit Map
+    # read input file into a list of integers
+    # expecting just one line of comma separated integers
+    with open("data/day06.txt", "r") as data_file:
+        data = [line.strip() for line in data_file]
+
+    assert day01part1(test_data1) == 42
+
+    assert day01part2(test_data2, 'YOU', 'SAN') == 4
+
+    # Part 1
+    print("Day 06 Part 1:")
+
+    print(day01part1(data))
+
+    # Part 2
+    print("Day 06 Part 2:")
+
+    print(day01part2(data, 'YOU', 'SAN'))

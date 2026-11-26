@@ -7,11 +7,6 @@ from math import gcd
 
 # read input file and generate asteroids
 data = []
-with open("data/day12.txt", "r") as data_file:
-    for line in data_file.read().splitlines():
-        line = ''.join([c for c in line if c not in '<>xyz='])
-        (x, y, z) = (int(c) for c in line.split(','))
-        data.append((x, y, z))
 
 # <x=-1, y=0, z=2>
 # <x=2, y=-10, z=-7>
@@ -109,15 +104,27 @@ def day12part2(data):
             return lcm(lcm(sx, sy), sz)
 
 
-# Some test cases
-assert day12part1(testdata1, 10) == 179
-assert day12part1(testdata2, 100) == 1940
-assert day12part2(testdata1) == 2772
-assert day12part2(testdata2) == 4686774924
+if __name__ == "__main__":
+    with open("data/day12.txt", "r") as data_file:
+        for line in data_file.read().splitlines():
+            line = ''.join([c for c in line if c not in '<>xyz='])
+            (x, y, z) = (int(c) for c in line.split(','))
+            data.append((x, y, z))
 
-# Part 1
-print("Day 12 Part 1:")
-print(day12part1(data, 1000))
+    # Some test cases
+    assert day12part1(testdata1, 10) == 179
 
-print("Day 12 Part 2:")
-print(day12part2(data))
+    assert day12part1(testdata2, 100) == 1940
+
+    assert day12part2(testdata1) == 2772
+
+    assert day12part2(testdata2) == 4686774924
+
+    # Part 1
+    print("Day 12 Part 1:")
+
+    print(day12part1(data, 1000))
+
+    print("Day 12 Part 2:")
+
+    print(day12part2(data))

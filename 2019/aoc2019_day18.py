@@ -123,8 +123,6 @@ def reachable_keys_multi(state, havekeys):
 def solve_multi(state, havekeys):
     m = ("".join(state), "".join(sorted(havekeys)))
     if m in memoized:
-        if not len(memoized) % 100000:
-            print(f"cached: {len(memoized)}")
         return memoized[m]
 
     # print(f"Visiting {state} with havekeys={havekeys}")
@@ -155,19 +153,25 @@ def solve_multi(state, havekeys):
 
 
 memoized = {}
-# data_file = "data/day18.txt"
-data_file = "data/day18_part2.txt"
-lines = open(data_file, "r").read().splitlines()
 keys = {}
 doors = {}
-grid = grid_from_lines(lines, keys, doors)
 inbetween = {}
 dist = {}
-parse_grid(grid, dist, inbetween)
 
 
-# Part 1
-# print(solve('@', []))
+if __name__ == "__main__":
+    # Part 1
+    lines = open("data/day18.txt", "r").read().splitlines()
+    grid = grid_from_lines(lines, keys, doors)
+    parse_grid(grid, dist, inbetween)
+    print("Day 18 Part 1:")
+    print(solve('@', []))
 
-# Part 2
-print(solve_multi(['1', '2', '3', '4'], []))
+    # Part 2 runs on the map with the vault split in four sections
+    for table in (memoized, keys, doors, inbetween, dist):
+        table.clear()
+    lines = open("data/day18_part2.txt", "r").read().splitlines()
+    grid = grid_from_lines(lines, keys, doors)
+    parse_grid(grid, dist, inbetween)
+    print("Day 18 Part 2:")
+    print(solve_multi(['1', '2', '3', '4'], []))

@@ -1,9 +1,3 @@
-# Advent of Code 2019
-# Day 8: Space Image Format
-
-# read first line of input file as string
-with open("data/day08.txt", "r") as data_file:
-    data = data_file.readline().strip()
 
 
 def chunker(seq, size):
@@ -33,10 +27,19 @@ def day08part2(data, w, h):
         print(s[line*w:line*w+w])
 
 
-# Part 1
-print("Day 08 Part 1:")
-print(day08part1(data, 25,  6))
+if __name__ == "__main__":
+    # Advent of Code 2019
+    # Day 8: Space Image Format
+    # read first line of input file as string
+    with open("data/day08.txt", "r") as data_file:
+        data = data_file.readline().strip()
 
-# Part 2
-print("Day 08 Part 2:")
-day08part2(data, 25, 6)
+    # Part 1
+    print("Day 08 Part 1:")
+
+    print(day08part1(data, 25,  6))
+
+    # Part 2
+    print("Day 08 Part 2:")
+
+    day08part2(data, 25, 6)

@@ -1,10 +1,3 @@
-# Advent of Code 2019
-# Day 2: 1202 Program Alarm
-
-# read input file into an array of integers
-# expecting just one line of comma separated integers
-with open("data/day02.txt", "r") as data_file:
-    data = [int(x) for x in data_file.read().split(",")]
 
 
 def run_program(m):
@@ -52,12 +45,22 @@ def day02part2(data, target):
     exit(1)
 
 
-test_run_program()
+if __name__ == "__main__":
+    # Advent of Code 2019
+    # Day 2: 1202 Program Alarm
+    # read input file into an array of integers
+    # expecting just one line of comma separated integers
+    with open("data/day02.txt", "r") as data_file:
+        data = [int(x) for x in data_file.read().split(",")]
 
-# Part 1
-print("Day 02 Part 1:")
-print(day02part1(data, 12, 2))
+    test_run_program()
 
-# Part 2
-print("Day 02 Part 2:")
-print(day02part2(data, 19690720))
+    # Part 1
+    print("Day 02 Part 1:")
+
+    print(day02part1(data, 12, 2))
+
+    # Part 2
+    print("Day 02 Part 2:")
+
+    print(day02part2(data, 19690720))

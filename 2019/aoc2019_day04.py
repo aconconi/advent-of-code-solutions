@@ -76,32 +76,39 @@ def includes_perfect_pair(n):
         return False
 
 
-# Some test cases for Part 1
-assert same_adjacent_digits(111111)
-assert digits_never_decrease(111111)
-assert not digits_never_decrease(223450)
-assert not same_adjacent_digits(123789)
-
-
 def day04part1(low, high):
     return len([x for x in range(low, high) if digits_never_decrease(x) and same_adjacent_digits(x)])
-
-
-# Some test cases for Part 2
-assert includes_perfect_pair(177999)
-assert includes_perfect_pair(112233)
-assert not includes_perfect_pair(123444)
-assert includes_perfect_pair(111122)
 
 
 def day04part2(low, high):
     return len([x for x in range(low, high) if digits_never_decrease(x) and includes_perfect_pair(x)])
 
 
-# Part 1
-print("Day 04 Part 1:")
-print(day04part1(*map(int, open("data/day04.txt").read().split("-"))))
+if __name__ == "__main__":
+    # Some test cases for Part 1
+    assert same_adjacent_digits(111111)
 
-# Part 2
-print("Day 04 Part 2:")
-print(day04part2(*map(int, open("data/day04.txt").read().split("-"))))
+    assert digits_never_decrease(111111)
+
+    assert not digits_never_decrease(223450)
+
+    assert not same_adjacent_digits(123789)
+
+    # Some test cases for Part 2
+    assert includes_perfect_pair(177999)
+
+    assert includes_perfect_pair(112233)
+
+    assert not includes_perfect_pair(123444)
+
+    assert includes_perfect_pair(111122)
+
+    # Part 1
+    print("Day 04 Part 1:")
+
+    print(day04part1(*map(int, open("data/day04.txt").read().split("-"))))
+
+    # Part 2
+    print("Day 04 Part 2:")
+
+    print(day04part2(*map(int, open("data/day04.txt").read().split("-"))))

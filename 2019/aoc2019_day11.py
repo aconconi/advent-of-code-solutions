@@ -96,15 +96,18 @@ def day11part2(data):
         print("".join(row))
 
 
-# read input file into a list of integers
-# expecting just one line of comma separated integers
-with open("data/day11.txt", "r") as data_file:
-    data = [int(x) for x in data_file.read().split(",")]
+if __name__ == "__main__":
+    # read input file into a list of integers
+    # expecting just one line of comma separated integers
+    with open("data/day11.txt", "r") as data_file:
+        data = [int(x) for x in data_file.read().split(",")]
 
-# Part 1
-print("Day 11 Part 1:")
-print(day11part1(data))
+    # Part 1
+    print("Day 11 Part 1:")
 
-# Part 2
-print("Day 11 Part 2:")
-day11part2(data)
+    print(day11part1(data))
+
+    # Part 2
+    print("Day 11 Part 2:")
+
+    day11part2(data)

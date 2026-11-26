@@ -3,11 +3,6 @@
 
 from intcomputer import IntComputer
 
-# read input file into a list of integers
-# expecting just one line of comma separated integers
-with open("data/day23.txt", "r") as data_file:
-    data = [int(x) for x in data_file.read().split(",")]
-
 
 WAIT_ADDR = 0
 WAIT_X = 1
@@ -109,8 +104,8 @@ def day23part1(data):
     while True:
         for i in range(50):
             nodes[i].step()
-            if nodes[NAT].y:
-                return nodes[NAT].y
+            if nat.y:
+                return nat.y
 
 
 def day23part2(data):
@@ -129,10 +124,18 @@ def day23part2(data):
             return solution
 
 
-# Part 1
-print("Day 23 Part 1:")
-print(day23part1(data))
+if __name__ == "__main__":
+    # read input file into a list of integers
+    # expecting just one line of comma separated integers
+    with open("data/day23.txt", "r") as data_file:
+        data = [int(x) for x in data_file.read().split(",")]
 
-# Part 2
-print("Day 23 Part 2:")
-print(day23part2(data))
+    # Part 1
+    print("Day 23 Part 1:")
+
+    print(day23part1(data))
+
+    # Part 2
+    print("Day 23 Part 2:")
+
+    print(day23part2(data))

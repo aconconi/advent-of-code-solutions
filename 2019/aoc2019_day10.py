@@ -8,13 +8,6 @@ Point = namedtuple('Point', 'x y')
 
 asteroids = set()
 
-# read input file and generate asteroids
-with open("data/day10.txt", "r") as data_file:
-    for y, line in enumerate(data_file):
-        for x, c in enumerate(line.strip()):
-            if c == '#' or c == 'X':
-                asteroids.add(Point(x, y))
-
 
 def normalize(x, y):
     return (x // math.gcd(x, y), y // math.gcd(x, y))
@@ -92,8 +85,18 @@ def day10part2():
     return sol.x * 100 + sol.y
 
 
-print("Day 10 Part 1:")
-print(day10part1())
+if __name__ == "__main__":
+    # read input file and generate asteroids
+    with open("data/day10.txt", "r") as data_file:
+        for y, line in enumerate(data_file):
+            for x, c in enumerate(line.strip()):
+                if c == '#' or c == 'X':
+                    asteroids.add(Point(x, y))
 
-print("Day 10 Part 2:")
-print(day10part2())
+    print("Day 10 Part 1:")
+
+    print(day10part1())
+
+    print("Day 10 Part 2:")
+
+    print(day10part2())

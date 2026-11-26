@@ -8,10 +8,6 @@ import networkx as nx
 INF = float("inf")
 
 data_file = "data/day20.txt"
-lines = open(data_file, "r").read().splitlines()
-width = len(lines[0])
-height = len(lines)
-graph = nx.grid_2d_graph(width, height)
 portals = {}
 outers = set()
 inners = set()
@@ -40,27 +36,6 @@ def add_portal(label, pos):
             outers.add(pos)
         else:
             inners.add(pos)
-
-
-# Parse grid
-for y, line in enumerate(lines):
-    for x, c in enumerate(line):
-        if c != '.':
-            # keep only walkable nodes
-            graph.remove_node((x, y))
-        else:
-            if line[x + 1].isupper():
-                # portal label on the right
-                add_portal(line[x+1:x+3], (x, y))
-            elif line[x - 1].isupper():
-                # portal label on the left
-                add_portal(line[x-2:x], (x, y))
-            elif lines[y + 1][x].isupper():
-                # portal label below
-                add_portal(lines[y + 1][x] + lines[y + 2][x], (x, y))
-            elif lines[y - 1][x].isupper():
-                # portal label above
-                add_portal(lines[y - 2][x] + lines[y - 1][x], (x, y))
 
 
 def day20part1():
@@ -95,10 +70,41 @@ def day20part2():
                 visited.add((level, v))
 
 
-# Part 1
-print("Day 20 Part 1:")
-print(day20part1())
+if __name__ == "__main__":
+    lines = open(data_file, "r").read().splitlines()
 
-# Part 2
-print("Day 20 Part 2:")
-print(day20part2())
+    width = len(lines[0])
+
+    height = len(lines)
+
+    graph = nx.grid_2d_graph(width, height)
+
+    # Parse grid
+    for y, line in enumerate(lines):
+        for x, c in enumerate(line):
+            if c != '.':
+                # keep only walkable nodes
+                graph.remove_node((x, y))
+            else:
+                if line[x + 1].isupper():
+                    # portal label on the right
+                    add_portal(line[x+1:x+3], (x, y))
+                elif line[x - 1].isupper():
+                    # portal label on the left
+                    add_portal(line[x-2:x], (x, y))
+                elif lines[y + 1][x].isupper():
+                    # portal label below
+                    add_portal(lines[y + 1][x] + lines[y + 2][x], (x, y))
+                elif lines[y - 1][x].isupper():
+                    # portal label above
+                    add_portal(lines[y - 2][x] + lines[y - 1][x], (x, y))
+
+    # Part 1
+    print("Day 20 Part 1:")
+
+    print(day20part1())
+
+    # Part 2
+    print("Day 20 Part 2:")
+
+    print(day20part2())

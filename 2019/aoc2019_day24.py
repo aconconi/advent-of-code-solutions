@@ -9,12 +9,6 @@ SIZE = 5
 
 data = {}
 
-# read input file and generate asteroids
-with open("data/day24.txt", "r") as data_file:
-    for y, line in enumerate(data_file):
-        for x, c in enumerate(line.strip()):
-            data[(x, y)] = c
-
 
 def adjacents(pos):
     x, y = pos
@@ -146,11 +140,19 @@ def day24part2(data, iterations):
     return [grid[p] for p in grid].count(BUG)
 
 
-# Part 1
-print("Day 24 Part 1:")
-print(day24part1(data))
+if __name__ == "__main__":
+    # read input file and generate asteroids
+    with open("data/day24.txt", "r") as data_file:
+        for y, line in enumerate(data_file):
+            for x, c in enumerate(line.strip()):
+                data[(x, y)] = c
 
+    # Part 1
+    print("Day 24 Part 1:")
 
-# Part 2
-print("Day 24 Part 2:")
-print(day24part2(data, 200))
+    print(day24part1(data))
+
+    # Part 2
+    print("Day 24 Part 2:")
+
+    print(day24part2(data, 200))

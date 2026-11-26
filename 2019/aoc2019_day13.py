@@ -3,11 +3,6 @@
 
 from intcomputer import IntComputer
 
-# read input file into a list of integers
-# expecting just one line of comma separated integers
-with open("data/day13.txt", "r") as data_file:
-    data = [int(x) for x in data_file.read().split(",")]
-
 # Tile id
 EMPTY = 0
 WALL = 1
@@ -63,7 +58,6 @@ def day13part1(data):
         else:
             screen[(x, y)] = t
 
-    render(screen)
     return len([t for t in screen.values() if t == BLOCK])
 
 
@@ -103,14 +97,21 @@ def day13part2(data):
             else:
                 joy = JOY_NEUTRAL
 
-    render(screen)
     return score
 
 
-# Part 1
-print("Day 13 Part 1:")
-print(day13part1(data))
+if __name__ == "__main__":
+    # read input file into a list of integers
+    # expecting just one line of comma separated integers
+    with open("data/day13.txt", "r") as data_file:
+        data = [int(x) for x in data_file.read().split(",")]
 
-# Part 2
-print("Day 13 Part 2:")
-print(day13part2(data))
+    # Part 1
+    print("Day 13 Part 1:")
+
+    print(day13part1(data))
+
+    # Part 2
+    print("Day 13 Part 2:")
+
+    print(day13part2(data))

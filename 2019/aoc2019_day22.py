@@ -100,17 +100,22 @@ def apply_repeated(cards, program, shuffles):
     offset %= cards
     return (2020 * increment + offset) % cards
 
-
-with open("data/day22.txt", "r") as data_file:
-    program = data_file.read().splitlines()
-
-# Part 1
-deck = apply(FACTORY, program)
-print("Day 22 Part 1:")
-print(deck.index(2019))
-
 # Part 2
 cards = 119315717514047
 shuffles = 101741582076661
-print("Day 22 Part 2:")
-print(apply_repeated(cards, program, shuffles))
+
+
+if __name__ == "__main__":
+    with open("data/day22.txt", "r") as data_file:
+        program = data_file.read().splitlines()
+
+    # Part 1
+    deck = apply(FACTORY, program)
+
+    print("Day 22 Part 1:")
+
+    print(deck.index(2019))
+
+    print("Day 22 Part 2:")
+
+    print(apply_repeated(cards, program, shuffles))
