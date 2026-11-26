@@ -3,8 +3,6 @@ Advent of Code 2015
 Day 03: Perfectly Spherical Houses in a Vacuum
 """
 
-from functools import reduce
-
 
 def parse_input(file_name):
     with open(file_name, "r", encoding="ascii") as data_file:
@@ -19,27 +17,12 @@ move = {
 }
 
 
-def step(pos, d, houses):
-    next_pos = move[d](pos)
-    return next_pos, houses | next_pos
-
-
 def day03_part1(data):
     pos = 0, 0
     houses = {pos}
     for d in data:
         pos = move[d](pos)
         houses.add(pos)
-    return len(houses)
-
-
-def day03_part1(data):
-    _, houses = reduce(step, data, ((0, 0), set()))
-    # pos = 0, 0
-    # houses = {pos}
-    # for d in data:
-    #     pos = move[d](pos)
-    #     houses.add(pos)
     return len(houses)
 
 
