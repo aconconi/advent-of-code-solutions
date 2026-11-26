@@ -1,9 +1,5 @@
 # Advent of Code - Day 8: Memory Maneuver
 
-# load data from puzzle input file
-with open("data/day08.txt", "r") as data_file:
-    data = data_file.read().split()
-
 # test data
 # data = '2 3 0 3 10 11 12 1 1 0 1 99 2 1 1 2'.split()
 
@@ -69,12 +65,17 @@ def day08part2():
     return nextNodeValue()
 
 
-# Part 1
-dataIter = iter(list(map(int, data)))
-print("Day 08 Part 1:")
-print(day08part1())
+if __name__ == "__main__":
+    # load data from puzzle input file
+    with open("data/day08.txt", "r") as data_file:
+        data = data_file.read().split()
 
-# Part 2
-dataIter = iter(list(map(int, data)))
-print("Day 08 Part 2:")
-print(day08part2())
+    # Part 1
+    dataIter = iter(list(map(int, data)))
+    print("Day 08 Part 1:")
+    print(day08part1())
+
+    # Part 2
+    dataIter = iter(list(map(int, data)))
+    print("Day 08 Part 2:")
+    print(day08part2())

@@ -2,7 +2,6 @@
 
 from timeit import timeit
 
-data = int(open("data/day14.txt").read())
 currentRecipes = [0 , 1]
 recipes = "37"
 
@@ -32,7 +31,7 @@ def print_recipes():
 
 def print_elves():
     for e,r in enumerate(currentRecipes):
-        print("elf number", e, "working on recipe", r, "with score", score(r))
+        print("elf number", e, "working on recipe", r, "with score", recipe_score(r))
 
 
 def day14part1(target):
@@ -113,13 +112,16 @@ def day14part2_v2(target):
 
 
 
-print("Day 14 Part 1:")
-print(day14part1_v2(data))
+if __name__ == "__main__":
+    data = int(open("data/day14.txt").read())
 
-print("Day 14 Part 2:")
-print(day14part2_v2(data))
-# Test data
-# 51589 first appears after 9 recipes
-# 59414 first appears after 2018 recipes
-# 01245 first appears after 5 recipes.
-# 92510 first appears after 18 recipes.
+    print("Day 14 Part 1:")
+    print(day14part1_v2(data))
+
+    print("Day 14 Part 2:")
+    print(day14part2_v2(data))
+    # Test data
+    # 51589 first appears after 9 recipes
+    # 59414 first appears after 2018 recipes
+    # 01245 first appears after 5 recipes.
+    # 92510 first appears after 18 recipes.

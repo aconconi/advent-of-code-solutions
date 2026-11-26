@@ -4,10 +4,6 @@ from collections import Counter
 from enum import IntEnum
 from itertools import  cycle
 
-# load data from puzzle input file
-with open("data/day13.txt", "r") as data_file:
-    data = data_file.read().splitlines()
-
 class Direction(IntEnum):
     LEFT  = 1,
     UP    = 2,
@@ -131,46 +127,50 @@ def print_grid():
         print()
 
 
-# read grid
-carts  = []
-grid = []
-id = 0
-for row, line in enumerate(data):
-    grid.append([])
-    for col, cell in enumerate(line):
-        if cell in directionChars:
-            carts.append(Cart(id, row, col, directionChars[cell]))
-            id += 1
-            if cell == '^' or cell == 'v':
-                cell = '|'
-            if cell == '<' or cell == '>':
-                cell = '-'
-        grid[row] += cell
+if __name__ == "__main__":
+    # load data from puzzle input file
+    with open("data/day13.txt", "r") as data_file:
+        data = data_file.read().splitlines()
+
+    # read grid
+    carts  = []
+    grid = []
+    id = 0
+    for row, line in enumerate(data):
+        grid.append([])
+        for col, cell in enumerate(line):
+            if cell in directionChars:
+                carts.append(Cart(id, row, col, directionChars[cell]))
+                id += 1
+                if cell == '^' or cell == 'v':
+                    cell = '|'
+                if cell == '<' or cell == '>':
+                    cell = '-'
+            grid[row] += cell
 
 
 
-tick = 0
-collisionSeen = False
+    tick = 0
+    firstCollision = None
 
-while True:
-    tick += 1
-    carts.sort()
-    # print(tick)
-    # print_grid()
-    for c in carts:
-        c.step()
-        if collision(carts):
-            if not collisionSeen:
-                print("first collision on tick", tick, "at X=", c.col, "Y=", c.row)
-                collisionSeen = True
-            # colliding = [z for z in carts if z == c]
-            # print(colliding)
-            carts = [z for z in carts if z != c]
-    if len(carts) == 1:
-        print("last remaining cart is at X=", carts[0].col, "Y=", carts[0].row)
-        exit()
+    while True:
+        tick += 1
+        carts.sort()
+        # print(tick)
+        # print_grid()
+        for c in carts:
+            c.step()
+            if collision(carts):
+                if firstCollision is None:
+                    firstCollision = (c.col, c.row)
+                # colliding = [z for z in carts if z == c]
+                # print(colliding)
+                carts = [z for z in carts if z != c]
+        if len(carts) == 1:
+            break
 
-
-# Part 1
-
-# Part 2
+    assert firstCollision is not None
+    print("Day 13 Part 1:")
+    print("{},{}".format(*firstCollision))
+    print("Day 13 Part 2:")
+    print("{},{}".format(carts[0].col, carts[0].row))

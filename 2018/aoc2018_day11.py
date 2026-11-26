@@ -1,11 +1,7 @@
-# Advent of Code - Day 10: Chronal Charge
+# Advent of Code - Day 11: Chronal Charge
 
 from functools import lru_cache
 from copy import deepcopy
-
-# load data from puzzle input file
-with open("data/day11.txt", "r") as data_file:
-    data = int(data_file.read().splitlines()[0])
 
 
 class Grid:
@@ -85,7 +81,7 @@ class Grid:
     def getAux(self, x, y):
         return self.aux[y-1][x-1]
 
-    def sum_aux_area(x1,y1,x2,y2):
+    def sum_aux_area(self, x1,y1,x2,y2):
         if x2 <= x1 or y2 <= x2:
             return 0
         else:
@@ -121,7 +117,7 @@ def day11part1(grid):
                 maxLevel = level
                 maxX = x
                 maxY = y
-    print("{:d},{:d}".format(maxX, maxY))
+    return "{:d},{:d}".format(maxX, maxY)
 
 def day11part2(grid):
 
@@ -146,17 +142,18 @@ def day11part2(grid):
                     maxY = y
                     maxS = s
         # print("  checks", checks)
-    print("{:d},{:d},{:d}".format(maxX, maxY, maxS))
+    return "{:d},{:d},{:d}".format(maxX, maxY, maxS)
 
 
+if __name__ == "__main__":
+    # load data from puzzle input file
+    with open("data/day11.txt", "r") as data_file:
+        data = int(data_file.read().splitlines()[0])
 
+    # generate grid
+    grid = Grid(data, 300)
+    print("Day 11 Part 1:")
+    print(day11part1(grid))
 
-# generate grid
-grid = Grid(data, 300)
-print("Day 11 Part 1:")
-day11part1(grid)
-
-
-
-print("Day 11 Part 2:")
-day11part2(grid)
+    print("Day 11 Part 2:")
+    print(day11part2(grid))

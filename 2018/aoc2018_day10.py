@@ -2,10 +2,6 @@
 
 from collections import namedtuple, Counter
 
-# load data from puzzle input file
-with open("data/day10.txt", "r") as data_file:
-    data = data_file.read().splitlines()
-
 class Point:
     def __init__(self, x, y, vx, vy):
         self.x = x
@@ -22,11 +18,13 @@ class Point:
         self.y -= self.vy
 
 
-points = []
-for line in data:
-    s = line.replace("position=<","").replace("> velocity=<",",").replace(">","").split(",")
-    p = Point(int(s[0]), int(s[1]), int(s[2]), int(s[3]))
-    points.append(p)
+def parse_points(data):
+    points = []
+    for line in data:
+        s = line.replace("position=<","").replace("> velocity=<",",").replace(">","").split(",")
+        p = Point(int(s[0]), int(s[1]), int(s[2]), int(s[3]))
+        points.append(p)
+    return points
 
 
 def day10part1():
@@ -68,10 +66,15 @@ def day10part1():
             break
 
     print_region()
+    return sec
+
+if __name__ == "__main__":
+    # load data from puzzle input file
+    with open("data/day10.txt", "r") as data_file:
+        data = data_file.read().splitlines()
+    points = parse_points(data)
+
+    print("Day 10 Part 1:")
+    sec = day10part1()
+    print("Day 10 Part 2:")
     print(sec)
-
-print("Day 10 Part 1:")
-print("Day 10 Part 1:")
-day10part1()
-
-

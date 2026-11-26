@@ -1,11 +1,6 @@
 # Advent of Code - Day 5: Alchemical Reduction
 
-from collections import Counter, Set
-
-# load data from puzzle input file
-with open("data/day05.txt", "r") as data_file:
-    data = data_file.read().strip()
-    # strip is important to remove newline character at the end of the line
+from collections import Counter
 
 def isReaction(a,b):
     if a.lower() == b.lower() and \
@@ -35,26 +30,31 @@ def react(s):
         else:
             oldlen = newlen
 
-s = data
-# s = 'dabAcCaCBAcCcaDA' # test data, expected result: dabCBAcaDA
+if __name__ == "__main__":
+    # load data from puzzle input file
+    with open("data/day05.txt", "r") as data_file:
+        data = data_file.read().strip()
+        # strip is important to remove newline character at the end of the line
 
-print("Day 05 Part 1:")
-print(react(s))
+    s = data
+    # s = 'dabAcCaCBAcCcaDA' # test data, expected result: dabCBAcaDA
 
-# Part 2
+    print("Day 05 Part 1:")
+    print(react(s))
 
-# create a set containing all polymers (characters), ignoring polarity (case)
-units = set()
-for c in s:
-    units.add(c.lower())
+    # Part 2
 
-minlen = len(s)
-for u in units:
-    # for each unit, remove it from the polymer and react the polymer
-    l = react(s.replace(u, "").replace(u.upper(), ""))
-    if l < minlen:
-        minlen = l
+    # create a set containing all polymers (characters), ignoring polarity (case)
+    units = set()
+    for c in s:
+        units.add(c.lower())
 
-print("Day 05 Part 2:")
-print(minlen)
+    minlen = len(s)
+    for u in units:
+        # for each unit, remove it from the polymer and react the polymer
+        l = react(s.replace(u, "").replace(u.upper(), ""))
+        if l < minlen:
+            minlen = l
 
+    print("Day 05 Part 2:")
+    print(minlen)

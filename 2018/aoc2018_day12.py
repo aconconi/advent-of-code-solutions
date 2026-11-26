@@ -1,25 +1,5 @@
 # Advent of Code - Day 12: Subterranean Sustainability
 
-from collections import Set
-
-# load data from puzzle input file
-with open("data/day12.txt", "r") as data_file:
-    data = data_file.read().splitlines()
-
-# load first generation from data (pots with index 0,1,2,... at generation 0)
-firstGeneration = data[0].split()[2]
-
-# load transformation rules from data (rules["...##"] = '#'_
-rules = dict()
-for line in data[2:]:
-    outcome = line.split()[2]
-    if outcome == '#':
-        # this is not obvious from the puzzle description: rules generating a '.' can be ignored
-        rules[line.split()[0]] = line.split()[2]
-
-# More compact expression:
-# rules = dict(line.split()[::2] for line in data[2:] if line.split()[2] == '#')
-
 def day12part1(gen, target):
 
     zeroMark = 0
@@ -117,13 +97,31 @@ def day12part2(gen, target):
 
     return total
 
-# Part 1
+if __name__ == "__main__":
+    # load data from puzzle input file
+    with open("data/day12.txt", "r") as data_file:
+        data = data_file.read().splitlines()
 
-print("Day 12 Part 2:")
-print(day12part2(firstGeneration, 20))
+    # load first generation from data (pots with index 0,1,2,... at generation 0)
+    firstGeneration = data[0].split()[2]
 
-# Part 2
+    # load transformation rules from data (rules["...##"] = '#'_
+    rules = dict()
+    for line in data[2:]:
+        outcome = line.split()[2]
+        if outcome == '#':
+            # this is not obvious from the puzzle description: rules generating a '.' can be ignored
+            rules[line.split()[0]] = line.split()[2]
 
-print("Day 12 Part 2:")
-print(day12part2(firstGeneration, 50000000000))
+    # More compact expression:
+    # rules = dict(line.split()[::2] for line in data[2:] if line.split()[2] == '#')
 
+    # Part 1
+
+    print("Day 12 Part 1:")
+    print(day12part2(firstGeneration, 20))
+
+    # Part 2
+
+    print("Day 12 Part 2:")
+    print(day12part2(firstGeneration, 50000000000))

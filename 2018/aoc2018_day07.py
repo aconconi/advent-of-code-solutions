@@ -1,16 +1,9 @@
 # Advent of Code - Day 7: The Sum of Its Parts
 
-from collections import Set
 
-
-def moveTask(t, source: Set, dest: Set):
+def moveTask(t, source: set, dest: set):
     source.remove(t)
     dest.add(t)
-
-# load data from puzzle input file
-
-with open("data/day07.txt", "r") as data_file:
-    data = data_file.read().splitlines()
 
 def backlog_from_data(backlog):
     for line in data:
@@ -66,9 +59,9 @@ class Task:
 
     def isConstrained(self):
         global completed, requires
-        if self in completed or self not in requires:
+        if self.id in completed or self.id not in requires:
             return False
-        for req in requires[t]:
+        for req in requires[self.id]:
             if not req in completed:
                 return True
         return False
@@ -96,6 +89,7 @@ class Worker:
         if self.remainingTime > 0:
             self.remainingTime -= elapsed
         if self.remainingTime == 0:
+            assert self.assignedTask
             # print("worker",i,"completed task",w.assignedTask)
             moveTask(self.assignedTask, wip, completed)
             solution += self.assignedTask
@@ -140,35 +134,35 @@ def day07step2(numWorkers, baseDuration):
                 # as soon as there are no available tasks, exit the task assignment loop
                 break
 
-        print(secs, end='')
-        for w in workers:
-            print("  ", w.assignedTask if w.assignedTask else '.', end='')
-        print("  ", solution)
-
         secs += timeIncrement
 
     return solution, secs-1
 
-# Part 1
+if __name__ == "__main__":
+    # Part 1
 
-backlog   = set()  # all tasks to be performed
-available = set()  # only tasks ready for execution, subset of backlog
-completed = set()  # tasks already performed
-requires  = {}
+    # load data from puzzle input file
+    with open("data/day07.txt", "r") as data_file:
+        data = data_file.read().splitlines()
 
-backlog_from_data(backlog)
+    backlog   = set()  # all tasks to be performed
+    available = set()  # only tasks ready for execution, subset of backlog
+    completed = set()  # tasks already performed
+    requires  = {}
 
-print("Day 07 Part 1:")
-part1sol = day07step1()
-print(part1sol)
-# part 1 could be solved also with day07step2(1, 0)
+    backlog_from_data(backlog)
 
-# Part 2
-wip = set()  # work in progress tasks (for Part 2)
-backlog_from_data(backlog)
-available.clear()
-completed.clear()
+    print("Day 07 Part 1:")
+    part1sol = day07step1()
+    print(part1sol)
+    # part 1 could be solved also with day07step2(1, 0)
 
-print("Day 07 Part 2:")
-part2sol = day07step2(5, 60)
-print(part2sol[1])
+    # Part 2
+    wip = set()  # work in progress tasks (for Part 2)
+    backlog_from_data(backlog)
+    available.clear()
+    completed.clear()
+
+    print("Day 07 Part 2:")
+    part2sol = day07step2(5, 60)
+    print(part2sol[1])

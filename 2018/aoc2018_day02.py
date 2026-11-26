@@ -1,10 +1,6 @@
 # Advent of Code 2018
 # Day 02: Inventory Management System
 
-# read input file into lines
-with open("data/day02.txt", "r") as data_file:
-    data = data_file.read().splitlines()
-
 # answer step 1
 
 # test data; checksum result is 4 * 3 = 12
@@ -39,8 +35,7 @@ def day02step01(data):
         if contains_three_times:
             repeated_three_times += 1
 
-    print("Day 02 Part 1:")
-    print(repeated_twice, " * ", repeated_three_times, " = ", repeated_twice * repeated_three_times)
+    return repeated_twice * repeated_three_times
 
 
 # answer step 1
@@ -72,11 +67,15 @@ def day02step02(data):
 
     # answer step 2
     solution = firstID[:diffPos] + firstID[diffPos + 1:]
+    return solution
+
+
+if __name__ == "__main__":
+    with open("data/day02.txt", "r") as data_file:
+        data = data_file.read().splitlines()
+
+    print("Day 02 Part 1:")
+    print(day02step01(data))
+
     print("Day 02 Part 2:")
-    print("id1     :", firstID)
-    print("id2     :", secondID)
-    print("solution:", solution)
-
-
-day02step01(data)
-day02step02(data)
+    print(day02step02(data))
