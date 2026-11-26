@@ -1,3 +1,7 @@
+# Advent of Code 2019
+# Day 8: Space Image Format
+
+
 def chunker(seq, size):
     # returns a generator object
     return (seq[pos : pos + size] for pos in range(0, len(seq), size))
@@ -26,8 +30,6 @@ def day08part2(data, w, h):
 
 
 if __name__ == "__main__":
-    # Advent of Code 2019
-    # Day 8: Space Image Format
     # read first line of input file as string
     with open("data/day08.txt", "r") as data_file:
         data = data_file.readline().strip()

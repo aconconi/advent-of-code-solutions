@@ -1,3 +1,7 @@
+# Advent of Code 2019
+# Day 2: 1202 Program Alarm
+
+
 def run_program(m):
     x = 0  # instruction pointer
     while m[x] != 99:
@@ -56,8 +60,6 @@ def day02part2(data, target):
 
 
 if __name__ == "__main__":
-    # Advent of Code 2019
-    # Day 2: 1202 Program Alarm
     # read input file into an array of integers
     # expecting just one line of comma separated integers
     with open("data/day02.txt", "r") as data_file:

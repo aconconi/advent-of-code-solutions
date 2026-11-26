@@ -1,3 +1,7 @@
+# Advent of Code 2019
+# Day 6: Universal Orbit Map
+
+
 def add_parent_child(tree, a, b):
     if a not in tree:
         tree[a] = [b]
@@ -75,8 +79,6 @@ test_data2 = test_data1 + ["K)YOU", "I)SAN"]
 
 
 if __name__ == "__main__":
-    # Advent of Code 2019
-    # Day 6: Universal Orbit Map
     # read input file into a list of integers
     # expecting just one line of comma separated integers
     with open("data/day06.txt", "r") as data_file:

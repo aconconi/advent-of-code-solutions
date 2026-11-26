@@ -1,3 +1,7 @@
+# Advent of Code 2019
+# Day 5: Sunny with a Chance of Asteroids
+
+
 def run_program(memory, input_value):
 
     out = []
@@ -74,8 +78,6 @@ def day05part2(data):
 
 
 if __name__ == "__main__":
-    # Advent of Code 2019
-    # Day 5: Sunny with a Chance of Asteroids
     # read input file into a list of integers
     # expecting just one line of comma separated integers
     with open("data/day05.txt", "r") as data_file:

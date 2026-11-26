@@ -1,3 +1,6 @@
+# Advent of Code 2019
+# Day 1: The Tyranny of the Rocket Equation
+
 # to find the fuel required for a module,
 # take its mass, divide by three, round down, and subtract 2.
 def fuel(m):
@@ -22,8 +25,6 @@ def day01part2(data):
 
 
 if __name__ == "__main__":
-    # Advent of Code 2019
-    # Day 1: The Tyranny of the Rocket Equation
     # read input file and load data into array of integers
     # expecting one integer per line
     with open("data/day01.txt", "r") as data_file:
