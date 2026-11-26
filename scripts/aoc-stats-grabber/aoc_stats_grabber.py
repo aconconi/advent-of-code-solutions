@@ -1,47 +1,117 @@
+"""
+Plot Advent of Code completion stats: for each selected year, the number of
+users who completed both parts of each day, as a fraction of day 1.
+
+Usage:
+    python aoc_stats_grabber.py                # all years, 2015 to current
+    python aoc_stats_grabber.py 2020 2023-2025 # selected years and ranges
+"""
+
+import argparse
+import datetime
+import json
 import re
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import requests
-from itertools import cycle, pairwise
-from scipy import interpolate
-import numpy as np
+import truststore
+
+# Use the OS certificate store, so HTTPS also works behind TLS-inspecting
+# corporate proxies whose root certificate is trusted by the system.
+truststore.inject_into_ssl()
+
+FIRST_YEAR = 2015
+CURRENT_YEAR = datetime.date.today().year
+URL_TEMPLATE = "https://adventofcode.com/{}/stats"
+USER_AGENT = "aoc-stats-grabber (github.com/aconconi/aoc-stats-grabber)"
+CACHE_DIR = Path(__file__).parent / "cache"
+STATS_EXPR = re.compile(
+    r'<a href="/\d+/day/(\d+)">\s*\d+\s*'
+    r'<span class="stats-both">\s*(\d+)\s*</span>\s*'
+    r'<span class="stats-firstonly">\s*(\d+)\s*</span>'
+)
 
 
-template = "https://adventofcode.com/{}/stats"
-expr = r">\s*(\d*)\s*<span class=\"stats-both\">\s*(\d*)\s*</span>\s*<span class=\"stats-firstonly\">\s*(\d*)\s*</span>"
-years = [str(year) for year in range(2018, 2026)]
-stats = dict()
+def parse_years(args: list[str]) -> list[int]:
+    if not args:
+        return list(range(FIRST_YEAR, CURRENT_YEAR + 1))
+    years = set()
+    for arg in args:
+        first, _, last = arg.partition("-")
+        try:
+            first, last = int(first), int(last or first)
+        except ValueError:
+            raise SystemExit(f"Invalid year or range: {arg!r}")
+        if not FIRST_YEAR <= first <= last <= CURRENT_YEAR:
+            raise SystemExit(
+                f"Years must be between {FIRST_YEAR} and {CURRENT_YEAR}: {arg!r}"
+            )
+        years.update(range(first, last + 1))
+    return sorted(years)
 
 
-for year in years:
-    url = template.format(year)
-    res = requests.get(url, verify=False)
+def fetch_stats(year: int) -> dict[int, tuple[int, int]]:
+    """Return {day: (both_parts, first_part_only)} for the given year."""
+    url = URL_TEMPLATE.format(year)
+    res = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=30)
     if res.status_code != 200:
-        raise Exception("Bad response {res.status_code} from {url}.")
-    page = res.content.decode()
-    stats[year] = [
-        (int(total), int(firstonly))
-        for _, total, firstonly in reversed(re.findall(expr, page))
-    ]
+        raise RuntimeError(f"Bad response {res.status_code} from {url}.")
+    return {
+        int(day): (int(both), int(first_only))
+        for day, both, first_only in STATS_EXPR.findall(res.text)
+    }
 
 
+def get_stats(year: int) -> dict[int, tuple[int, int]]:
+    """Fetch stats, caching past years (their stats are essentially final)."""
+    cache_file = CACHE_DIR / f"{year}.json"
+    if year < CURRENT_YEAR and cache_file.exists():
+        cached = json.loads(cache_file.read_text())
+        return {int(day): tuple(counts) for day, counts in cached.items()}
+    stats = fetch_stats(year)
+    if year < CURRENT_YEAR and stats:
+        CACHE_DIR.mkdir(exist_ok=True)
+        cache_file.write_text(json.dumps(stats))
+    return stats
 
-# stats = {'2018': [(74174, 20663), (58411, 6982), (45020, 2502), (32941, 1191), (33564, 1325), (23337, 1047), (19385, 4291), (18961, 1073), (16540, 1205), (16944, 77), (15761, 1139), (13297, 1423), (11499, 783), (11660, 721), (6779, 330), (8990, 329), (6485, 39), (7910, 492), (6157, 1058), (5383, 165), (4899, 281), (4741, 1207), (4253, 2277), (4258, 111), (3610, 1685)], '2019': [(107225, 15065), (80677, 8744), (51860, 7286), (54142, 4616), (38003, 1806), (34954, 2028), (24325, 5976), (29475, 1210), (22634, 109), (18598, 3294), (17175, 208), (15349, 3771), (14303, 1831), (12057, 951), (10474, 385), (9011, 3783), (8402, 1950), (5187, 733), (7160, 751), (5382, 786), (5511, 348), (4548, 2734), (5320, 161), (5071, 1425), (3759, 1118)], '2020': [(176115, 14395), (147679, 5609), (122473, 4645), (100112, 13656), (95371, 2365), (89380, 3148), (68037, 6942), (68501, 5816), (66610, 1772), (52535, 12018), (47888, 5275), (46871, 3938), (37687, 11267), (36524, 4287), (37497, 2079), (32297, 4449), (28767, 828), (27851, 1932), (20477, 3666), (15858, 4932), (18954, 246), (18309, 3406), (16269, 2479), (17003, 1027), (13758, 4460)], '2021': [(218215, 28562), (194772, 8033), (137886, 38752), (106758, 6573), (93895, 4825), (92219, 7166), (90884, 2483), (70736, 12572), (66144, 10765), (67406, 1904), (60466, 340), (51038, 2112), (53126, 928), (47147, 7179), (39511, 3580), (33655, 1717), (33644, 1511), (25740, 185), (17229, 258), (23251, 379), (20258, 6500), (16078, 6060), (13612, 2192), (13157, 134), (11359, 6040)], '2022': [(217010, 8948), (181361, 8075), (155447, 7608), (142874, 2419), (121155, 2130), (118827, 1063), (84362, 1797), (77230, 5790), (55868, 8660), (52313, 3919), (25897, 8704), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]}
 
-cycol = cycle('bgrcmk')
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument(
+        "years",
+        nargs="*",
+        help="years (e.g. 2020) or ranges (e.g. 2020-2023); default: all",
+    )
+    years = parse_years(parser.parse_args().years)
 
-plt.axis([1, 25, 0, 1])
-for year in stats:
-    color = next(cycol)
-    series = [total for total, _ in stats[year] if total > 0]
-    series = [x / series[0] for x in series]
-    # series = [b / a for a, b in pairwise(series)]
-    days = [i + 1 for i in range(len(series))]
-    bspline_coeff = interpolate.make_interp_spline(days, series)
-    x_final = np.linspace(1, len(series), 500)
-    y_final = bspline_coeff(x_final)
-    plt.plot(x_final, y_final, label=year, color=color)
-plt.legend()
-plt.title("Total stars")    
-plt.ylabel("Stars")
-plt.xlabel("Day")    
-plt.show()
+    stats = {}
+    for year in years:
+        year_stats = get_stats(year)
+        if year_stats:
+            stats[year] = year_stats
+        else:
+            print(f"No stats for {year} yet, skipping.")
+    if not stats:
+        raise SystemExit("Nothing to plot.")
+
+    colors = plt.cm.viridis([i / max(len(stats) - 1, 1) for i in range(len(stats))])
+    for (year, year_stats), color in zip(stats.items(), colors):
+        days = sorted(year_stats)
+        day1_total = year_stats[days[0]][0]
+        fractions = [year_stats[day][0] / day1_total for day in days]
+        plt.plot(days, fractions, marker="o", markersize=3, label=year, color=color)
+
+    max_day = max(max(year_stats) for year_stats in stats.values())
+    plt.xlim(1, max_day)
+    plt.ylim(0, 1)
+    plt.xticks(range(1, max_day + 1))
+    plt.legend()
+    plt.title("Advent of Code: users completing both parts, by day")
+    plt.ylabel("Fraction of day 1 completions")
+    plt.xlabel("Day")
+    plt.show()
+
+
+if __name__ == "__main__":
+    main()
