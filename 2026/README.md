@@ -4,7 +4,7 @@
 
 | Day | Puzzle                             | Solution                             |
 | --: | :--------------------------------- | :----------------------------------- |
-|   1 |                     | [aoc2026_day01.py](aoc2026_day01.py) |
+|   1 | Dusty Shed                         | [aoc2026_day01.py](aoc2026_day01.py) |
 |   2 |                     | [aoc2026_day02.py](aoc2026_day02.py) |
 |   3 |                     | [aoc2026_day03.py](aoc2026_day03.py) |
 |   4 |                     | [aoc2026_day04.py](aoc2026_day04.py) |
