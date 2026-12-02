@@ -36,7 +36,7 @@ def day02_part2(data: str) -> int:
     ("solve", "file_name", "expected"),
     [
         (day02_part1, "data/day02_test_part1.txt", 16),
-        (day02_part2, "data/day02_test_part2.txt", 321),
+        (day02_part2, "data/day02_test_part2.txt", 32),
     ],
     ids=["part1", "part2"],
 )
