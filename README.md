@@ -37,8 +37,8 @@ The project uses [uv](https://docs.astral.sh/uv/) and Python 3.14:
 
 ```sh
 uv sync                              # create the environment
-cd 2024
-uv run python aoc2024_day01.py       # run one day
+cd 2026
+uv run python aoc2026_day01.py       # run one day
 uv run pytest                        # run the tests of that year
 ```
 
@@ -49,9 +49,9 @@ Enable them once with `uv run pre-commit install`.
 
 ## History
 
-Each year started as a separate repository; in 2026 they were merged here, with their history preserved.
-Over time, I also progressively improved the code, e.g., by adding type checks and tests.
-The tooling has also changed over the years:
+Each year started as a separate repository, then, in 2026, I decided to merge all my yearly solutions into this single repo, with their history preserved.
+Over time, I have also progressively improved the code, e.g., by adding type checks and tests.
+I have also changed the tooling over the years, experimenting with various setups:
 
 | Years     | Tooling                                                             |
 | :-------- | :------------------------------------------------------------------ |
@@ -61,9 +61,10 @@ The tooling has also changed over the years:
 | 2022      | `pre-commit` with `black`, `isort`, `flake8`, `pylint` and `pytest` |
 | 2023–2024 | `pytest`                                                            |
 | 2025      | `uv`, `ruff`, `ty` and `pre-commit`                                 |
-| 2026      | This repository: shared `uv` project, `ruff` and `ty` for all years |
+| 2026      | Shared `uv` project, `ruff` and `ty` for all years |
 
-When the years were merged, the code was also aligned (same output format, entry points under `if __name__ == "__main__":`, formatting with `ruff`, and fixes for code that no longer ran on recent Python versions).
+When I combined the years, I also somehow aligned the code (e.g. same output format, entry points under `if __name__ == "__main__":`, formatting with `ruff`, and fixes for code that no longer ran on recent Python versions).
+Each year still runs independently of the others.
 
 ## License
 
