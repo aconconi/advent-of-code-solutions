@@ -6,7 +6,7 @@
 | --: | :--------------------------------- | :----------------------------------- |
 |   1 | Dusty Shed                         | [aoc2026_day01.py](aoc2026_day01.py) |
 |   2 | Fulminating Farmland               | [aoc2026_day02.py](aoc2026_day02.py) |
-|   3 |                     | [aoc2026_day03.py](aoc2026_day03.py) |
+|   3 | Foggy Forest                       | [aoc2026_day03.py](aoc2026_day03.py) |
 |   4 |                     | [aoc2026_day04.py](aoc2026_day04.py) |
 |   5 |                     | [aoc2026_day05.py](aoc2026_day05.py) |
 |   6 |                     | [aoc2026_day06.py](aoc2026_day06.py) |
