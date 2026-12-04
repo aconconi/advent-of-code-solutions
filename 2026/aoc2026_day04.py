@@ -15,8 +15,8 @@ def len_shortest_sequence(barcode: str) -> int:
     def count_known_colors(s: str) -> int:
         return len(set(s) - {"?"})
 
-    def is_period(i: int) -> bool:
-        return all(count_known_colors(barcode[r::i]) <= 1 for r in range(i))
+    def is_period(n: int) -> bool:
+        return all(count_known_colors(barcode[i::n]) <= 1 for i in range(n))
 
     return next(i for i in range(1, len(barcode) + 1) if is_period(i))
 
