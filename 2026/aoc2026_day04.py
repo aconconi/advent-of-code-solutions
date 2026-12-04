@@ -33,7 +33,7 @@ def day04_part2(data: list[str]) -> int:
     ("solve", "file_name", "expected"),
     [
         pytest.param(day04_part1, "data/day04_test_part1.txt", 16, id="part1"),
-        pytest.param(day04_part1, "data/day04_test_part1.txt", 16, id="part2"),
+        pytest.param(day04_part2, "data/day04_test_part2.txt", 16, id="part2"),
     ],
 )
 def test_day04(solve, file_name: str, expected: int) -> None:
