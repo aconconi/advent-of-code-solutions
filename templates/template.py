@@ -26,12 +26,12 @@ def day00_part2(data: list[str]) -> None:
 @pytest.mark.parametrize(
     ("solve", "file_name", "expected"),
     [
-        (day01_part1, "data/day00_test.txt", ...),
-        (day01_part2, "data/day00_test.txt", ...),
+        (day00_part1, "data/day00_test.txt", ...),
+        (day00_part2, "data/day00_test.txt", ...),
     ],
     ids=["part1", "part2"],
 )
-def test_day01(solve, file_name: str, expected: int) -> None:
+def test_day00(solve, file_name: str, expected: int) -> None:
     assert solve(parse_input(file_name)) == expected
 
 """
