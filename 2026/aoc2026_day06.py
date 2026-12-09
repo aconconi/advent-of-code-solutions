@@ -88,16 +88,18 @@ def day06_part1(graph: Graph) -> int:
 
 
 def day06_part2(graph: Graph, target: int, anchors: Layout) -> Coordinates:
-    # Align every orientation on the first anchor and keep the first orientation
+    # Align every orientation on the first anchor and keep the first layout
     # where all the anchors land on their positions.
     anchor, goal = next(iter(anchors.items()))
-    aligned = (
+    aligned_layouts = (
         align(layout, anchor, goal) for layout in orientations(grid_layout(graph))
     )
-    placed = next(
-        p for p in aligned if all(p[light] == pos for light, pos in anchors.items())
+    matching_layout = next(
+        layout
+        for layout in aligned_layouts
+        if all(layout[light] == pos for light, pos in anchors.items())
     )
-    return placed[target]
+    return matching_layout[target]
 
 
 @pytest.mark.parametrize(
