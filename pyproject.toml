@@ -11,6 +11,7 @@ dependencies = [
   "numpy",
   "pulp>=3.3,<4",  # 4.x removed PULP_CBC_CMD, used by 2025 day 10
   "requests",  # aoc-stats-grabber
+  "sympy>=1.14.0",
   "truststore",  # aoc-stats-grabber
 ]
 
