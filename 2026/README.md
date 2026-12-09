@@ -11,7 +11,7 @@
 |   5 | Rhythmic Factory                   | [aoc2026_day05.py](aoc2026_day05.py) |
 |   6 | Obscured Airfield                  | [aoc2026_day06.py](aoc2026_day06.py) |
 |   7 | Lava Flows                         | [aoc2026_day07.py](aoc2026_day07.py) |
-|   8 |                     | [aoc2026_day08.py](aoc2026_day08.py) |
+|   8 | Word Pass                          | [aoc2026_day08.py](aoc2026_day08.py) |
 |   9 |                     | [aoc2026_day09.py](aoc2026_day09.py) |
 |  10 |                     | [aoc2026_day10.py](aoc2026_day10.py) |
 |  11 |                     | [aoc2026_day11.py](aoc2026_day11.py) |
