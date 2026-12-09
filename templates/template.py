@@ -30,7 +30,7 @@ def day00_part2(data: list[str]) -> int | None:
 )
 def test_day00(solve, file_name: str, expected: int | None) -> None:
     if expected is None:
-        pytest.skip("expected non ancora definito")
+        pytest.skip("expected non defined yet")
     assert solve(parse_input(file_name)) == expected
 
 

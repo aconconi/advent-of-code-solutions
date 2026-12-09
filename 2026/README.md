@@ -8,8 +8,8 @@
 |   2 | Fulminating Farmland               | [aoc2026_day02.py](aoc2026_day02.py) |
 |   3 | Foggy Forest                       | [aoc2026_day03.py](aoc2026_day03.py) |
 |   4 | Perilous Pier                      | [aoc2026_day04.py](aoc2026_day04.py) |
-|   5 |                     | [aoc2026_day05.py](aoc2026_day05.py) |
-|   6 |                     | [aoc2026_day06.py](aoc2026_day06.py) |
+|   5 | Rhythmic Factory                   | [aoc2026_day05.py](aoc2026_day05.py) |
+|   6 | Obscured Airfield                  | [aoc2026_day06.py](aoc2026_day06.py) |
 |   7 |                     | [aoc2026_day07.py](aoc2026_day07.py) |
 |   8 |                     | [aoc2026_day08.py](aoc2026_day08.py) |
 |   9 |                     | [aoc2026_day09.py](aoc2026_day09.py) |
