@@ -13,6 +13,6 @@
 |   7 | Lava Flows                         | [aoc2026_day07.py](aoc2026_day07.py) |
 |   8 | Word Pass                          | [aoc2026_day08.py](aoc2026_day08.py) |
 |   9 | Peaceful Parlor                    | [aoc2026_day09.py](aoc2026_day09.py) |
-|  10 |                     | [aoc2026_day10.py](aoc2026_day10.py) |
+|  10 | Icy Expanse                        | [aoc2026_day10.py](aoc2026_day10.py) |
 |  11 |                     | [aoc2026_day11.py](aoc2026_day11.py) |
 |  12 |                     | [aoc2026_day12.py](aoc2026_day12.py) |
