@@ -10,10 +10,10 @@ from typing import TypeVar
 
 import pytest
 
-# (lo, hi), both ends included; unbounded ends are -inf or inf
+# (low, high), both ends included, unbounded ends are -inf or inf
 Interval = tuple[int | float, int | float]
 
-# An int gives an int, the float infinities give a float infinity
+# int or float infinities
 Value = TypeVar("Value", int, float)
 
 
