@@ -65,7 +65,9 @@ def day11_part2(lines: list[str]) -> int:
             for image in execute_interval(interval, line):
                 next_counts[image] += count
         interval_counts = next_counts
-    return sum(count for (lo, hi), count in interval_counts.items() if lo <= 2026 <= hi)
+    return sum(
+        count for (low, high), count in interval_counts.items() if low <= 2026 <= high
+    )
 
 
 @pytest.mark.parametrize(
