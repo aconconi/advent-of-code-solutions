@@ -1,6 +1,6 @@
 """
 Advent of Code 2026
-Day 11:
+Day 11: Sprawling Warehouse
 """
 
 from collections import Counter
